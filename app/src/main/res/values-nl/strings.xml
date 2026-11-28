@@ -302,6 +302,7 @@
     <string name="gpx_file_selection">GPX-bestanden selecteren</string>
     <string name="gpx_select_all">Alles selecteren</string>
     <string name="gpx_share_selected">Selectie delen</string>
+    <string name="gpx_share_selected_zip">Selectie delen als ZIP</string>
     <string name="gpx_delete_confirmation">De %1$d geselecteerde GPX-bestanden verwijderen?</string>
     <string name="gpx_delete_result">%1$d GPX-bestanden verwijderd, %2$d konden niet worden verwijderd</string>
 

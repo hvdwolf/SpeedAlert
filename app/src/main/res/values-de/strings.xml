@@ -291,6 +291,7 @@
     <string name="gpx_file_selection">GPX-Dateien auswählen</string>
     <string name="gpx_select_all">Alle auswählen</string>
     <string name="gpx_share_selected">Auswahl teilen</string>
+    <string name="gpx_share_selected_zip">Auswahl als ZIP teilen</string>
     <string name="gpx_delete_confirmation">Die %1$d ausgewählten GPX-Dateien löschen?</string>
     <string name="gpx_delete_result">%1$d GPX-Dateien gelöscht, %2$d konnten nicht gelöscht werden</string>
 

@@ -302,6 +302,7 @@
     <string name="gpx_file_selection">Wybierz pliki GPX</string>
     <string name="gpx_select_all">Zaznacz wszystkie</string>
     <string name="gpx_share_selected">Udostępnij wybrane</string>
+    <string name="gpx_share_selected_zip">Udostępnij wybrane jako ZIP</string>
     <string name="gpx_delete_confirmation">Usunąć wybrane pliki GPX (%1$d)?</string>
     <string name="gpx_delete_result">Usunięto %1$d plików GPX, nie udało się usunąć %2$d</string>
 

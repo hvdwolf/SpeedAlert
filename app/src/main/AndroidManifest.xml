@@ -74,7 +74,7 @@
 
         <!-- FileProvider for sharing logs -->
         <provider
-            android:name="androidx.core.content.FileProvider"
+            android:name=".SpeedAlertFileProvider"
             android:authorities="xyz.hvdw.speedalert.fileprovider"
             android:exported="false"
             android:grantUriPermissions="true">

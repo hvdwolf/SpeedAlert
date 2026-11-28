@@ -299,6 +299,7 @@
     <string name="gpx_file_selection">選取 GPX 檔案</string>
     <string name="gpx_select_all">全選</string>
     <string name="gpx_share_selected">分享所選檔案</string>
+    <string name="gpx_share_selected_zip">以 ZIP 分享所選檔案</string>
     <string name="gpx_delete_confirmation">刪除所選的 %1$d 個 GPX 檔案？</string>
     <string name="gpx_delete_result">已刪除 %1$d 個 GPX 檔案，無法刪除 %2$d 個</string>
 

@@ -302,6 +302,7 @@
     <string name="gpx_file_selection">Selectați fișiere GPX</string>
     <string name="gpx_select_all">Selectați tot</string>
     <string name="gpx_share_selected">Partajați selecția</string>
+    <string name="gpx_share_selected_zip">Partajați selecția ca ZIP</string>
     <string name="gpx_delete_confirmation">Ștergeți cele %1$d fișiere GPX selectate?</string>
     <string name="gpx_delete_result">%1$d fișiere GPX șterse, %2$d nu au putut fi șterse</string>
 

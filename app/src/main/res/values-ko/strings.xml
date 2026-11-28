@@ -297,6 +297,7 @@
     <string name="gpx_file_selection">GPX 파일 선택</string>
     <string name="gpx_select_all">모두 선택</string>
     <string name="gpx_share_selected">선택 항목 공유</string>
+    <string name="gpx_share_selected_zip">선택 항목을 ZIP으로 공유</string>
     <string name="gpx_delete_confirmation">선택한 GPX 파일 %1$d개를 삭제할까요?</string>
     <string name="gpx_delete_result">GPX 파일 %1$d개를 삭제했고 %2$d개는 삭제하지 못했습니다</string>
 

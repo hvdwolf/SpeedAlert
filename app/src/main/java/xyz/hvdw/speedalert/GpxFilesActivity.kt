@@ -13,6 +13,10 @@ import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.content.FileProvider
 import java.io.File
+import java.io.FileOutputStream
+import java.io.IOException
+import java.util.zip.ZipEntry
+import java.util.zip.ZipOutputStream
 
 class GpxFilesActivity : AppCompatActivity() {
 
@@ -20,6 +24,7 @@ class GpxFilesActivity : AppCompatActivity() {
     private lateinit var fileList: LinearLayout
     private lateinit var emptyMessage: TextView
     private lateinit var shareButton: Button
+    private lateinit var shareZipButton: Button
     private lateinit var deleteButton: Button
 
     private val files = mutableListOf<File>()
@@ -35,6 +40,7 @@ class GpxFilesActivity : AppCompatActivity() {
         fileList = findViewById(R.id.gpxFileList)
         emptyMessage = findViewById(R.id.txtNoGpxFiles)
         shareButton = findViewById(R.id.btnShareSelectedGpx)
+        shareZipButton = findViewById(R.id.btnShareSelectedGpxZip)
         deleteButton = findViewById(R.id.btnDeleteSelectedGpx)
 
         selectAllCheckBox.setOnCheckedChangeListener { _, checked ->
@@ -45,6 +51,7 @@ class GpxFilesActivity : AppCompatActivity() {
             }
         }
         shareButton.setOnClickListener { shareSelectedFiles() }
+        shareZipButton.setOnClickListener { shareSelectedFilesAsZip() }
         deleteButton.setOnClickListener { confirmDeleteSelectedFiles() }
 
         loadGpxFiles()
@@ -105,6 +112,7 @@ class GpxFilesActivity : AppCompatActivity() {
 
         val hasSelection = selectedFiles.isNotEmpty()
         shareButton.isEnabled = hasSelection
+        shareZipButton.isEnabled = hasSelection
         deleteButton.isEnabled = hasSelection
     }
 
@@ -135,6 +143,53 @@ class GpxFilesActivity : AppCompatActivity() {
             )
         } catch (e: Exception) {
             Log.e("GpxFiles", "Failed to share selected GPX files", e)
+            Toast.makeText(
+                this,
+                getString(R.string.gpx_sharing_impossible),
+                Toast.LENGTH_LONG
+            ).show()
+        }
+    }
+
+    private fun shareSelectedFilesAsZip() {
+        val selected = selectedFiles.toList()
+        if (selected.isEmpty()) return
+
+        var archive: File? = null
+        try {
+            val archiveDirectory = File(cacheDir, "gpx-shares")
+            if (!archiveDirectory.exists() && !archiveDirectory.mkdirs()) {
+                throw IOException("Could not create GPX share directory")
+            }
+
+            archive = File.createTempFile("SpeedAlert_GPX_", ".zip", archiveDirectory)
+            ZipOutputStream(FileOutputStream(archive)).use { zip ->
+                selected.forEach { file ->
+                    zip.putNextEntry(ZipEntry(file.name))
+                    file.inputStream().use { input -> input.copyTo(zip) }
+                    zip.closeEntry()
+                }
+            }
+
+            val uri = FileProvider.getUriForFile(
+                this,
+                "xyz.hvdw.speedalert.fileprovider",
+                archive
+            )
+            val shareIntent = Intent(Intent.ACTION_SEND).apply {
+                type = "application/zip"
+                putExtra(Intent.EXTRA_STREAM, uri)
+                addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
+            }
+            startActivity(
+                Intent.createChooser(
+                    shareIntent,
+                    getString(R.string.gpx_share_selected_zip)
+                )
+            )
+        } catch (e: Exception) {
+            archive?.delete()
+            Log.e("GpxFiles", "Failed to share selected GPX files as ZIP", e)
             Toast.makeText(
                 this,
                 getString(R.string.gpx_sharing_impossible),

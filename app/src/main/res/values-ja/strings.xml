@@ -293,6 +293,7 @@
     <string name="gpx_file_selection">GPXファイルを選択</string>
     <string name="gpx_select_all">すべて選択</string>
     <string name="gpx_share_selected">選択したファイルを共有</string>
+    <string name="gpx_share_selected_zip">選択したファイルを ZIP で共有</string>
     <string name="gpx_delete_confirmation">選択した%1$d個のGPXファイルを削除しますか？</string>
     <string name="gpx_delete_result">%1$d個のGPXファイルを削除しました。%2$d個は削除できませんでした</string>
 
