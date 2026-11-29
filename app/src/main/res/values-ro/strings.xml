@@ -262,6 +262,7 @@
     <string name="download_databases"><![CDATA[
     <a href="https://github.com/hvdwolf/SpeedAlert_Databases/tags">Descărcați bazele de date</a>
 ]]></string>
+   <string name="database_download_warning">Nu apăsați pictograma "Downloads" de sub &lt;continent&gt;-&lt;YearMonth&gt;. Apăsați pe &lt;continent&gt;-&lt;YearMonth&gt; pentru a deschide continentul și a selecta țările dorite. SpeedAlert poate instala doar țările selectate, nu arhiva ZIP a întregului continent.</string>
     <string name="install_database"><![CDATA[<a href="#">Instalați baza de date</a>]]></string>
     <string name="select_7z_db">Selectați un fișier de bază de date .7z</string>
     <string name="extraction_failed">Extragerea a eșuat</string>

@@ -251,6 +251,7 @@
     <string name="download_databases"><![CDATA[
     <a href="https://github.com/hvdwolf/SpeedAlert_Databases/tags">Datenbanken herunterladen</a>
 ]]></string>
+   <string name="database_download_warning">Tippe nicht auf das Symbol "Downloads" unter &lt;continent&gt;-&lt;YearMonth&gt;. Tippe auf &lt;continent&gt;-&lt;YearMonth&gt;, um den Kontinent zu öffnen und die gewünschten Länder auszuwählen. SpeedAlert kann nur ausgewählte Länder installieren, nicht das ZIP des gesamten Kontinents.</string>
     <string name="install_database"><![CDATA[<a href="#">Datenbank installieren</a>]]></string>
     <string name="select_7z_db">Bitte wählen Sie eine .7z-Datenbankdatei aus</string>
     <string name="extraction_failed">Extraktion fehlgeschlagen</string>

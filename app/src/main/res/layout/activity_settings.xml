@@ -592,6 +592,13 @@
                 android:focusable="true"
                 android:paddingTop="8dp" />
 
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/database_download_warning"
+                android:textSize="14sp"
+                android:paddingTop="8dp" />
+
         </LinearLayout>
 
         <!-- ===================================================== -->

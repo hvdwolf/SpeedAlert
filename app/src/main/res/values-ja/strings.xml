@@ -253,6 +253,7 @@
     <string name="download_databases"><![CDATA[
     <a href="https://github.com/hvdwolf/SpeedAlert_Databases/tags">データベースをダウンロード</a>
 ]]></string>
+   <string name="database_download_warning">&lt;continent&gt;-&lt;YearMonth&gt; の下にある「Downloads」アイコンは押さないでください。&lt;continent&gt;-&lt;YearMonth&gt; をタップして大陸を開き、必要な国を選択してください。SpeedAlert がインストールできるのは選択した国のみで、大陸全体の ZIP はインストールできません。</string>
     <string name="install_database"><![CDATA[<a href="#">データベースをインストール</a>]]></string>
     <string name="select_7z_db">.7zデータベースファイルを選択してください</string>
     <string name="extraction_failed">解凍に失敗しました</string>

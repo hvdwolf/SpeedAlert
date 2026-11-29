@@ -258,6 +258,7 @@
     <string name="download_databases"><![CDATA[
     <a href="https://github.com/hvdwolf/SpeedAlert_Databases/tags">下載資料庫</a>
 ]]></string>
+   <string name="database_download_warning">請勿點選 &lt;continent&gt;-&lt;YearMonth&gt; 下方的「Downloads」圖示。請點選 &lt;continent&gt;-&lt;YearMonth&gt; 開啟該洲並選擇需要的國家。SpeedAlert 只能安裝所選國家，無法安裝整個洲的 ZIP 檔案。</string>
     <string name="install_database"><![CDATA[<a href="#">安裝資料庫</a>]]></string>
 
     <string name="select_7z_db">請選擇 .7z 資料庫檔案</string>
