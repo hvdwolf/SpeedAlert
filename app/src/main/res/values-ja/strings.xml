@@ -315,6 +315,8 @@
     <string name="menu_settings">設定</string>
     <string name="menu_debug">デバッグ画面</string>
     <string name="menu_check_updates">アップデートを確認</string>
+    <string name="menu_display_changelog">変更履歴</string>
+    <string name="menu_database_working_explained">データベースの仕組み</string>
     <string name="menu_about">アプリについて</string>
 
     <string name="log_trimmed_auto">ログファイルが %1$d MB に達したため、自動的にクリアしました</string>

@@ -151,6 +151,24 @@ class MainActivity : AppCompatActivity() {
                             checkForDatabaseUpdates(manual = true)
                             true
                         }
+                        R.id.menu_display_changelog -> {
+                            startActivity(
+                                Intent(
+                                    Intent.ACTION_VIEW,
+                                    Uri.parse("https://github.com/hvdwolf/SpeedAlert/blob/main/Changelog.md")
+                                )
+                            )
+                            true
+                        }
+                        R.id.menu_database_working_explained -> {
+                            startActivity(
+                                Intent(
+                                    Intent.ACTION_VIEW,
+                                    Uri.parse("https://github.com/hvdwolf/SpeedAlert/blob/main/BoundingBoxes_vs_Polylines.md")
+                                )
+                            )
+                            true
+                        }
                         R.id.menu_about -> {
                             showAboutDialog()
                             true

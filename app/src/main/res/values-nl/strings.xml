@@ -324,6 +324,8 @@
     <string name="menu_settings">Instellingen</string>
     <string name="menu_debug">Debugscherm</string>
     <string name="menu_check_updates">Controleren op updates</string>
+    <string name="menu_display_changelog">Wijzigingen</string>
+    <string name="menu_database_working_explained">Werking database uitgelegd</string>
     <string name="menu_about">Info</string>
 
     <string name="log_trimmed_auto">Logbestand was %1$d MB en is automatisch geleegd</string>

@@ -10,6 +10,12 @@
         android:id="@+id/menu_check_updates"
         android:title="@string/menu_check_updates" />
     <item
+        android:id="@+id/menu_display_changelog"
+        android:title="@string/menu_display_changelog" />
+    <item
+        android:id="@+id/menu_database_working_explained"
+        android:title="@string/menu_database_working_explained" />
+    <item
         android:id="@+id/menu_about"
         android:title="@string/menu_about" />
     </menu>
