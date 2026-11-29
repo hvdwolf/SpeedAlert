@@ -430,7 +430,7 @@ class SettingsActivity : AppCompatActivity() {
             }
 
             val vol = settings.getBeepVolume()
-            testTripleBeep?.setStereoVolume(vol, vol)
+            testTripleBeep?.setVolume(vol)
             testTripleBeep?.stop()
             testTripleBeep?.reloadStaticData()
             testTripleBeep?.play()

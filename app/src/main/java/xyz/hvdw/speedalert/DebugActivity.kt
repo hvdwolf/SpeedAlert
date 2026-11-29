@@ -45,14 +45,6 @@ class DebugActivity : AppCompatActivity() {
 
         registerReceiver(debugReceiver, IntentFilter("speedalert.debug"))
 
-        // Load logfile
-        val file = File(filesDir, "speedalert.log")
-        /*if (file.exists()) {
-            txtDebugFull.text = file.readText()
-            scrollToBottom()
-        } else {
-            txtDebugFull.text = "Logfile does not exist yet."
-        }*/
         loadLogTail()
 
         findViewById<Button>(R.id.btnCheckOverlay).setOnClickListener {

@@ -52,6 +52,7 @@ class DatabaseBrowserActivity : AppCompatActivity() {
             }
 
             // Legacy override (older head units)
+            @Deprecated("Deprecated in Android")
             override fun shouldOverrideUrlLoading(view: WebView?, url: String?): Boolean {
                 if (url == null) return false
                 return handleUrl(url)

@@ -377,12 +377,4 @@ class SpeedLimitRepository(private val context: Context) {
         file.appendText(msgline + "\n")
     }
 
-    // ---------------------------------------------------------
-    // DIAGNOSTICS HELPERS
-    // ---------------------------------------------------------
-    fun testRawOverpass(lat: Double, lon: Double, radius: Int): String { /* unchanged */ return "" }
-    fun testWebOverpass(lat: Double, lon: Double, radius: Int): String { /* unchanged */ return "" }
-    fun testRawNominatim(lat: Double, lon: Double): String { /* unchanged */ return "" }
-    fun testWebNominatim(lat: Double, lon: Double): String { /* unchanged */ return "" }
-    fun fetchRawOverpassResponse(lat: Double, lon: Double, radius: Int): String { /* unchanged */ return "" }
 }

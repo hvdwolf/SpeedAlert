@@ -287,8 +287,6 @@ class FloatingSpeedometer(
         // Recalculate text size whenever the speed changes.
         applyTextGraphicsScaling()
 
-        var speedText = ""
-
         val unit = settings.displayUnit()
         val displaySpeed = settings.convertSpeed(speed)
         val displayLimit = settings.convertSpeed(limit)
@@ -298,12 +296,8 @@ class FloatingSpeedometer(
         val pad = (8 * context.resources.displayMetrics.density).toInt()
         root?.setPadding(pad, pad, pad, pad)
 
-        // Speed text
-        if (settings.showUnits()) {
-            speedText = "$displaySpeed $unit"
-        } else {
-            speedText = "$displaySpeed"
-        }
+        val speedText =
+            if (settings.showUnits()) "$displaySpeed $unit" else "$displaySpeed"
 
         // -----------------------------
         // CURRENT SPEED VISIBILITY LOGIC

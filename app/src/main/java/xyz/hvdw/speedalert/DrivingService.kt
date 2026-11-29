@@ -475,26 +475,22 @@ class DrivingService : Service() {
 
                     if (!isActive) return@launch
 
-                    if (fb == null) {
-                        log("Fallback table missing for $fbCountry — keeping previous limit")
-                    } else {
-                        val chosen = when {
-                            lastSpeed < 60 -> fb.urban
-                            lastSpeed < 90 -> fb.rural
-                            lastSpeed < 120 -> fb.divided
-                            else -> fb.motorway
-                        }
+                    val chosen = when {
+                        lastSpeed < 60 -> fb.urban
+                        lastSpeed < 90 -> fb.rural
+                        lastSpeed < 120 -> fb.divided
+                        else -> fb.motorway
+                    }
 
-                        if (chosen > 0) {
-                            candidate = SpeedLimitResult(
-                                speedKmh = -1,
-                                roadLimitWithoutUnit = chosen,
-                                source = "fallback:${fbCountry ?: "unknown"}"
-                            )
-                            log("Fallback applied: $candidate")
-                        } else {
-                            log("Fallback produced non‑positive value — ignoring")
-                        }
+                    if (chosen > 0) {
+                        candidate = SpeedLimitResult(
+                            speedKmh = -1,
+                            roadLimitWithoutUnit = chosen,
+                            source = "fallback:${fbCountry ?: "unknown"}"
+                        )
+                        log("Fallback applied: $candidate")
+                    } else {
+                        log("Fallback produced non‑positive value — ignoring")
                     }
                 } else if (candidate == null && !settings.useCountryFallback()) {
                     log("Fallback disabled — keeping previous speed limit")
@@ -509,13 +505,10 @@ class DrivingService : Service() {
             // ---------------------------------------------------------
             if (!isActive) return@launch
 
-            val finalLimit =
-                if (candidate != null && candidate!!.roadLimitWithoutUnit > 0) {
-                    candidate!!
-                } else {
-                    log("No valid new limit — keeping previous: $previousLimit")
-                    previousLimit
-                }
+            val finalLimit = candidate?.takeIf { it.roadLimitWithoutUnit > 0 } ?: run {
+                log("No valid new limit — keeping previous: $previousLimit")
+                previousLimit
+            }
 
             lastLimit = finalLimit
             log("Final lastLimit after fetch: $lastLimit")
@@ -611,7 +604,6 @@ class DrivingService : Service() {
                 val vol = settings.getBeepVolume()
                 if (!settings.isMuted()) {
                     tripleBeepTrack?.setVolume(vol)
-                    tripleBeepTrack?.setStereoVolume(vol, vol)
                     playTripleBeep()
                 }
                 lastBeepTime = now
