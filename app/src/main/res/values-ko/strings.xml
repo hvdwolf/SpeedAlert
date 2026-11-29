@@ -321,6 +321,7 @@
     <string name="menu_check_updates">업데이트 확인</string>
     <string name="menu_display_changelog">변경 내역</string>
     <string name="menu_database_working_explained">데이터베이스 원리</string>
+    <string name="menu_edit_osm_speed_limits">OSM 속도 제한 편집</string>
     <string name="menu_about">정보</string>
 
     <string name="log_trimmed_auto">로그 파일이 %1$d MB여서 자동으로 비워졌습니다</string>

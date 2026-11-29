@@ -164,7 +164,16 @@ class MainActivity : AppCompatActivity() {
                             startActivity(
                                 Intent(
                                     Intent.ACTION_VIEW,
-                                    Uri.parse("https://github.com/hvdwolf/SpeedAlert/blob/main/BoundingBoxes_vs_Polylines.md")
+                                    Uri.parse("https://github.com/hvdwolf/SpeedAlert/blob/main/docs/BoundingBoxes_vs_Polylines.md")
+                                )
+                            )
+                            true
+                        }
+                        R.id.menu_edit_osm_speed_limits -> {
+                            startActivity(
+                                Intent(
+                                    Intent.ACTION_VIEW,
+                                    Uri.parse("https://github.com/hvdwolf/SpeedAlert/blob/main/docs/Add_or_Modify_road_speedlimits_in_OpenStreetMap.md")
                                 )
                             )
                             true

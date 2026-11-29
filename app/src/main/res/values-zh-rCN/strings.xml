@@ -322,6 +322,7 @@
     <string name="menu_check_updates">检查更新</string>
     <string name="menu_display_changelog">更新日志</string>
     <string name="menu_database_working_explained">数据库原理</string>
+    <string name="menu_edit_osm_speed_limits">编辑 OSM 限速</string>
     <string name="menu_about">关于</string>
 
     <string name="log_trimmed_auto">日志文件大小为 %1$d MB，已自动清空</string>

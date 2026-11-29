@@ -326,6 +326,7 @@
     <string name="menu_check_updates">Sprawdź aktualizacje</string>
     <string name="menu_display_changelog">Zmiany</string>
     <string name="menu_database_working_explained">Działanie bazy danych</string>
+    <string name="menu_edit_osm_speed_limits">Edytuj limity OSM</string>
     <string name="menu_about">O aplikacji</string>
 
     <string name="log_trimmed_auto">Plik dziennika miał %1$d MB i został automatycznie wyczyszczony</string>

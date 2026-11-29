@@ -320,6 +320,7 @@
     <string name="menu_check_updates">Procurar atualizações</string>
     <string name="menu_display_changelog">Alterações</string>
     <string name="menu_database_working_explained">Funcionamento da base de dados</string>
+    <string name="menu_edit_osm_speed_limits">Editar limites OSM</string>
     <string name="menu_about">Acerca de</string>
 
     <string name="log_trimmed_auto">Fișierul jurnal avea %1$d MB și a fost golit automat</string>

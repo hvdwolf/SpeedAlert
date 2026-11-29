@@ -16,6 +16,9 @@
         android:id="@+id/menu_database_working_explained"
         android:title="@string/menu_database_working_explained" />
     <item
+        android:id="@+id/menu_edit_osm_speed_limits"
+        android:title="@string/menu_edit_osm_speed_limits" />
+    <item
         android:id="@+id/menu_about"
         android:title="@string/menu_about" />
     </menu>

@@ -317,6 +317,7 @@
     <string name="menu_check_updates">Перевірити оновлення</string>
     <string name="menu_display_changelog">Зміни</string>
     <string name="menu_database_working_explained">Робота бази даних</string>
+    <string name="menu_edit_osm_speed_limits">Редагувати ліміти OSM</string>
     <string name="menu_about">Про застосунок</string>
 
     <string name="log_trimmed_auto">Файл журналу мав %1$d МБ і був автоматично очищений</string>

@@ -326,6 +326,7 @@
     <string name="menu_check_updates">Buscar actualizaciones</string>
     <string name="menu_display_changelog">Cambios</string>
     <string name="menu_database_working_explained">Base de datos explicada</string>
+    <string name="menu_edit_osm_speed_limits">Editar límites OSM</string>
     <string name="menu_about">Acerca de</string>
 
     <string name="log_trimmed_auto">El archivo de registro tenía %1$d MB y se ha vaciado automáticamente</string>

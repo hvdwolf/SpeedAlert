@@ -315,6 +315,7 @@
     <string name="menu_check_updates">Nach Updates suchen</string>
     <string name="menu_display_changelog">Änderungen</string>
     <string name="menu_database_working_explained">Datenbank erklärt</string>
+    <string name="menu_edit_osm_speed_limits">OSM-Limits bearbeiten</string>
     <string name="menu_about">Info</string>
 
     <string name="log_trimmed_auto">Die Logdatei war %1$d MB groß und wurde automatisch geleert</string>

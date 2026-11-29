@@ -323,6 +323,7 @@
     <string name="menu_check_updates">檢查更新</string>
     <string name="menu_display_changelog">變更記錄</string>
     <string name="menu_database_working_explained">資料庫原理</string>
+    <string name="menu_edit_osm_speed_limits">編輯 OSM 速限</string>
     <string name="menu_about">關於</string>
 
     <string name="log_trimmed_auto">記錄檔大小為 %1$d MB，已自動清空</string>
