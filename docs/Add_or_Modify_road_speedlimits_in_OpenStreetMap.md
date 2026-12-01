@@ -8,6 +8,8 @@ If a road has an incorrect speed limit in OpenStreetMap, or its speed limit is m
 2. Navigate to the road you want to edit.
 3. Click **Edit** and select the **iD editor**.
 
+You need to register the first time. This is completely free and OpenStreetMap will not share your data with anyone. If you don't want to type your account/password every time, you can "check" the checkbox.
+
 ### 2. Select the Road
 
 1. Click on the road segment you want to correct.

@@ -1,3 +1,12 @@
+## Changelog 2.7.0 (01-12-2026)
+
+ - Added a warning under "Download speed limit databases" in the Menu -> Settings, being: "Do not tap on the "Downloads" icon below &lt;continent&gt;-&lt;YearMonth&gt;. Tap &lt;continent&gt;-&lt;YearMonth&gt; to open that continent and select the relevant countries. SpeedAlert can only install selected countries, not the entire continent ZIP".
+ - Changed the sharing and delete options for GPX files. Now one combined button opening a screen showing your GPx files, allowing you to select one, multiple or all files and share them, share selection as zip or delete them. *Note*: Sharing to Gmail sometimes doesn't work, as in those cases no gpx or zip is attached. And then suddenly it works again. I don't know why.
+  - Added menu entries to the top-right "more menu" with "Display Changelog" and "Database working explained". This will simply open the relevant pages in my github SpeedAlert repository.
+  - Add another menu entry "Edit OSM speed limits" that links to the new document "[Add or Modify road speed limits in OpenStreetMap](https://github.com/hvdwolf/SpeedAlert/blob/main/docs/Add_or_Modify_road_speedlimits_in_OpenStreetMap.md)". It explains how you can add or modify a speed limit for a certain road in [OpenStreetMap](https://www.openstreetmap.org). Please do that and help making [OpenStreetMap](https://www.openstreetmap.org) even better.
+  - (Finally) Fix many compilation warnings. Not a problem or bug, just "ugly".
+  <br><br>
+
 **Changelog 2.6.0 (22-11-2026)**
 
  - When new databases are discovered online, you now get a popup for those DBs with the options to: "Download and Install" and "Not now".
