@@ -223,9 +223,16 @@
     <string name="minimize_on_start">Zminimalizuj aplikację</string>
 
     <string name="update_available_title">Dostępna nowa wersja</string>
-    <string name="update_available_message">Dostępna jest nowsza wersja (%1$s).\n\nOtworzyć stronę pobierania?</string>
-    <string name="update_available_open">Otwórz</string>
+    <string name="update_available_message">Dostępna jest nowsza wersja (%1$s).\n\nPobrać i zainstalować? Android może poprosić o zezwolenie SpeedAlert na instalowanie aplikacji z tego źródła w ustawieniach, a następnie o potwierdzenie instalacji.</string>
+    <string name="update_available_open">Pobierz i zainstaluj</string>
     <string name="update_available_cancel">Anuluj</string>
+    <string name="update_downloading">Pobieranie aktualizacji…</string>
+    <string name="update_download_failed">Nie udało się pobrać aktualizacji ani rozpocząć instalacji. Sprawdź połączenie i spróbuj ponownie.</string>
+    <string name="update_install_permission_denied">W ustawieniach Androida zezwól SpeedAlert na instalowanie aplikacji z tego źródła, a następnie spróbuj ponownie.</string>
+    <string name="changelog_prompt_title">Wyświetlić listę zmian?</string>
+    <string name="changelog_prompt_message">Czy chcesz zobaczyć listę zmian w tej wersji?</string>
+    <string name="changelog_prompt_yes">Tak</string>
+    <string name="changelog_prompt_no">Nie</string>
 
     <string name="use_country_fallback">Użyj domyślnej prędkości kraju, gdy brak tagu maxspeed</string>
 

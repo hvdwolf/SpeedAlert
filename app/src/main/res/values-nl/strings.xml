@@ -223,9 +223,16 @@
     <string name="minimize_on_start">App minimaliseren</string>
 
     <string name="update_available_title">Nieuwe versie beschikbaar</string>
-    <string name="update_available_message">Er is een nieuwere versie (%1$s) beschikbaar.\n\nDownloadpagina openen?</string>
-    <string name="update_available_open">Openen</string>
+    <string name="update_available_message">Er is een nieuwere versie (%1$s) beschikbaar.\n\nNu downloaden en installeren? Android kan u vragen SpeedAlert in de instellingen toe te staan apps van deze bron te installeren. Daarna moet u de installatie bevestigen.</string>
+    <string name="update_available_open">Downloaden en installeren</string>
     <string name="update_available_cancel">Annuleren</string>
+    <string name="update_downloading">Update downloaden…</string>
+    <string name="update_download_failed">De update kan niet worden gedownload of de installatie kan niet worden gestart. Controleer uw verbinding en probeer het opnieuw.</string>
+    <string name="update_install_permission_denied">Sta in de Android-instellingen toe dat SpeedAlert apps van deze bron installeert en probeer het opnieuw.</string>
+    <string name="changelog_prompt_title">Wijzigingenlog tonen?</string>
+    <string name="changelog_prompt_message">Wilt u de wijzigingen voor deze versie bekijken?</string>
+    <string name="changelog_prompt_yes">Ja</string>
+    <string name="changelog_prompt_no">Nee</string>
 
     <string name="use_country_fallback">Landspecifieke standaardsnelheden gebruiken wanneer geen maxspeed‑tag aanwezig is</string>
 

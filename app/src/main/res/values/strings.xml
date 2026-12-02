@@ -219,9 +219,16 @@
     <string name="minimize_on_start">Minimize app</string>
 
     <string name="update_available_title">New version available</string>
-    <string name="update_available_message">A newer version (%1$s) is available.\n\nOpen download page?</string>
-    <string name="update_available_open">Open</string>
+    <string name="update_available_message">A newer version (%1$s) is available.\n\nDownload and install it? Android may ask you to allow SpeedAlert to install apps from this source, then ask you to confirm the installation.</string>
+    <string name="update_available_open">Download and install</string>
     <string name="update_available_cancel">Cancel</string>
+    <string name="update_downloading">Downloading update…</string>
+    <string name="update_download_failed">Could not download or start installing the update. Check your connection and try again.</string>
+    <string name="update_install_permission_denied">Allow SpeedAlert to install apps from this source in Android settings, then try again.</string>
+    <string name="changelog_prompt_title">Show changelog?</string>
+    <string name="changelog_prompt_message">Would you like to view the changelog for this version?</string>
+    <string name="changelog_prompt_yes">Yes</string>
+    <string name="changelog_prompt_no">No</string>
 
     <string name="use_country_fallback">Use country fallback speeds when no maxspeed tag</string>
 

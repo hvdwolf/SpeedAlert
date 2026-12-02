@@ -214,9 +214,16 @@
     <string name="minimize_on_start">Згорнути застосунок</string>
 
     <string name="update_available_title">Доступна нова версія</string>
-    <string name="update_available_message">Доступна новіша версія (%1$s).\n\nВідкрити сторінку завантаження?</string>
-    <string name="update_available_open">Відкрити</string>
+    <string name="update_available_message">Доступна новіша версія (%1$s).\n\nЗавантажити та встановити? Android може запропонувати дозволити SpeedAlert встановлювати програми з цього джерела в налаштуваннях, а потім підтвердити встановлення.</string>
+    <string name="update_available_open">Завантажити та встановити</string>
     <string name="update_available_cancel">Скасувати</string>
+    <string name="update_downloading">Завантаження оновлення…</string>
+    <string name="update_download_failed">Не вдалося завантажити оновлення або розпочати встановлення. Перевірте з’єднання та спробуйте ще раз.</string>
+    <string name="update_install_permission_denied">Дозвольте SpeedAlert встановлювати програми з цього джерела в налаштуваннях Android і спробуйте ще раз.</string>
+    <string name="changelog_prompt_title">Показати список змін?</string>
+    <string name="changelog_prompt_message">Бажаєте переглянути список змін цієї версії?</string>
+    <string name="changelog_prompt_yes">Так</string>
+    <string name="changelog_prompt_no">Ні</string>
 
     <string name="use_country_fallback">Використовувати стандартну швидкість країни, якщо відсутній тег maxspeed</string>
 

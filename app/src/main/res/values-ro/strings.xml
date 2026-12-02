@@ -223,9 +223,16 @@
     <string name="minimize_on_start">Minimizează aplicația</string>
 
     <string name="update_available_title">Versiune nouă disponibilă</string>
-    <string name="update_available_message">Este disponibilă o versiune mai nouă (%1$s).\n\nDeschide pagina de descărcare?</string>
-    <string name="update_available_open">Deschide</string>
+    <string name="update_available_message">Este disponibilă o versiune mai nouă (%1$s).\n\nDoriți să o descărcați și să o instalați? Android vă poate solicita să permiteți SpeedAlert să instaleze aplicații din această sursă în setări, apoi să confirmați instalarea.</string>
+    <string name="update_available_open">Descarcă și instalează</string>
     <string name="update_available_cancel">Anulează</string>
+    <string name="update_downloading">Se descarcă actualizarea…</string>
+    <string name="update_download_failed">Actualizarea nu a putut fi descărcată sau instalarea nu a putut fi pornită. Verificați conexiunea și încercați din nou.</string>
+    <string name="update_install_permission_denied">Permiteți SpeedAlert să instaleze aplicații din această sursă în setările Android, apoi încercați din nou.</string>
+    <string name="changelog_prompt_title">Afișați jurnalul de modificări?</string>
+    <string name="changelog_prompt_message">Doriți să vedeți jurnalul de modificări pentru această versiune?</string>
+    <string name="changelog_prompt_yes">Da</string>
+    <string name="changelog_prompt_no">Nu</string>
 
     <string name="use_country_fallback">Folosește viteza implicită a țării când lipsește eticheta maxspeed</string>
 

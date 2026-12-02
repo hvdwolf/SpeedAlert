@@ -20,4 +20,8 @@
         name="gpx_shares"
         path="gpx-shares/" />
 
+    <cache-path
+        name="app_updates"
+        path="updates/" />
+
 </paths>

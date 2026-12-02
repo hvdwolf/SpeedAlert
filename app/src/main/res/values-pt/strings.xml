@@ -217,9 +217,16 @@
     <string name="minimize_on_start">Minimizar aplicação</string>
 
     <string name="update_available_title">Nova versão disponível</string>
-    <string name="update_available_message">Está disponível uma versão mais recente (%1$s).\n\nAbrir página de download?</string>
-    <string name="update_available_open">Abrir</string>
+    <string name="update_available_message">Está disponível uma versão mais recente (%1$s).\n\nDescarregar e instalar? O Android poderá pedir-lhe que permita ao SpeedAlert instalar aplicações desta origem nas definições e, em seguida, que confirme a instalação.</string>
+    <string name="update_available_open">Descarregar e instalar</string>
     <string name="update_available_cancel">Cancelar</string>
+    <string name="update_downloading">A transferir a atualização…</string>
+    <string name="update_download_failed">Não foi possível transferir a atualização ou iniciar a instalação. Verifique a ligação à Internet e tente novamente.</string>
+    <string name="update_install_permission_denied">Nas definições do Android, permita que o SpeedAlert instale aplicações desta origem e tente novamente.</string>
+    <string name="changelog_prompt_title">Mostrar registo de alterações?</string>
+    <string name="changelog_prompt_message">Pretende ver o registo de alterações desta versão?</string>
+    <string name="changelog_prompt_yes">Sim</string>
+    <string name="changelog_prompt_no">Não</string>
 
     <string name="use_country_fallback">Usar a velocidade padrão do país quando não existir etiqueta maxspeed</string>
 
