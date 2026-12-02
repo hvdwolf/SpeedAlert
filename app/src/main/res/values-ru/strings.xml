@@ -229,6 +229,10 @@
     <string name="update_downloading">Загрузка обновления…</string>
     <string name="update_download_failed">Не удалось скачать обновление или запустить установку. Проверьте подключение и повторите попытку.</string>
     <string name="update_install_permission_denied">Разрешите SpeedAlert устанавливать приложения из этого источника в настройках Android и повторите попытку.</string>
+    <string name="changelog_prompt_title">Показать список изменений?</string>
+    <string name="changelog_prompt_message">Хотите посмотреть список изменений этой версии?</string>
+    <string name="changelog_prompt_yes">Да</string>
+    <string name="changelog_prompt_no">Нет</string>
 
     <string name="use_country_fallback">Использовать стандартную скорость страны, если отсутствует тег maxspeed</string>
 

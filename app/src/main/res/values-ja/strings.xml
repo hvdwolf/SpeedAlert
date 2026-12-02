@@ -220,6 +220,10 @@
     <string name="update_downloading">アップデートをダウンロード中…</string>
     <string name="update_download_failed">アップデートをダウンロードできないか、インストールを開始できませんでした。接続を確認して、もう一度お試しください。</string>
     <string name="update_install_permission_denied">Androidの設定で、この提供元からのアプリインストールをSpeedAlertに許可してから、もう一度お試しください。</string>
+    <string name="changelog_prompt_title">変更履歴を表示しますか？</string>
+    <string name="changelog_prompt_message">このバージョンの変更履歴を表示しますか？</string>
+    <string name="changelog_prompt_yes">はい</string>
+    <string name="changelog_prompt_no">いいえ</string>
 
     <string name="use_country_fallback">maxspeedタグがない場合、国の標準速度を使用する</string>
 

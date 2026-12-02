@@ -229,6 +229,10 @@
     <string name="update_downloading">Se descarcă actualizarea…</string>
     <string name="update_download_failed">Actualizarea nu a putut fi descărcată sau instalarea nu a putut fi pornită. Verificați conexiunea și încercați din nou.</string>
     <string name="update_install_permission_denied">Permiteți SpeedAlert să instaleze aplicații din această sursă în setările Android, apoi încercați din nou.</string>
+    <string name="changelog_prompt_title">Afișați jurnalul de modificări?</string>
+    <string name="changelog_prompt_message">Doriți să vedeți jurnalul de modificări pentru această versiune?</string>
+    <string name="changelog_prompt_yes">Da</string>
+    <string name="changelog_prompt_no">Nu</string>
 
     <string name="use_country_fallback">Folosește viteza implicită a țării când lipsește eticheta maxspeed</string>
 

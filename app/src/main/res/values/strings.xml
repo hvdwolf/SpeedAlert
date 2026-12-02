@@ -225,6 +225,10 @@
     <string name="update_downloading">Downloading update…</string>
     <string name="update_download_failed">Could not download or start installing the update. Check your connection and try again.</string>
     <string name="update_install_permission_denied">Allow SpeedAlert to install apps from this source in Android settings, then try again.</string>
+    <string name="changelog_prompt_title">Show changelog?</string>
+    <string name="changelog_prompt_message">Would you like to view the changelog for this version?</string>
+    <string name="changelog_prompt_yes">Yes</string>
+    <string name="changelog_prompt_no">No</string>
 
     <string name="use_country_fallback">Use country fallback speeds when no maxspeed tag</string>
 

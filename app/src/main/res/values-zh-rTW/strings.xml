@@ -226,6 +226,10 @@
     <string name="update_downloading">正在下載更新…</string>
     <string name="update_download_failed">無法下載更新或啟動安裝。請檢查網路連線後再試。</string>
     <string name="update_install_permission_denied">請在 Android 設定中允許 SpeedAlert 安裝來自此來源的應用程式，然後再試。</string>
+    <string name="changelog_prompt_title">顯示變更記錄？</string>
+    <string name="changelog_prompt_message">要查看此版本的變更記錄嗎？</string>
+    <string name="changelog_prompt_yes">是</string>
+    <string name="changelog_prompt_no">否</string>
 
     <string name="use_country_fallback">當沒有 maxspeed 標籤時使用國家預設速限</string>
 

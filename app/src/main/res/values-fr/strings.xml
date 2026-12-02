@@ -229,6 +229,10 @@
     <string name="update_downloading">Téléchargement de la mise à jour…</string>
     <string name="update_download_failed">Impossible de télécharger la mise à jour ou de lancer son installation. Vérifiez votre connexion et réessayez.</string>
     <string name="update_install_permission_denied">Autorisez SpeedAlert à installer des applications depuis cette source dans les paramètres Android, puis réessayez.</string>
+    <string name="changelog_prompt_title">Afficher le journal des modifications ?</string>
+    <string name="changelog_prompt_message">Voulez-vous consulter le journal des modifications de cette version ?</string>
+    <string name="changelog_prompt_yes">Oui</string>
+    <string name="changelog_prompt_no">Non</string>
 
     <string name="use_country_fallback">Utiliser la vitesse par défaut du pays lorsqu’aucune étiquette maxspeed n’est présente</string>
 

@@ -163,12 +163,7 @@ class MainActivity : AppCompatActivity() {
                             true
                         }
                         R.id.menu_display_changelog -> {
-                            startActivity(
-                                Intent(
-                                    Intent.ACTION_VIEW,
-                                    Uri.parse("https://github.com/hvdwolf/SpeedAlert/blob/main/Changelog.md")
-                                )
-                            )
+                            openChangelog()
                             true
                         }
                         R.id.menu_database_working_explained -> {
@@ -314,6 +309,7 @@ class MainActivity : AppCompatActivity() {
         }
 
         cleanupCompletedUpdateInstall()
+        maybeShowChangelogPrompt()
     }
 
     override fun onSaveInstanceState(outState: Bundle) {
@@ -406,6 +402,34 @@ class MainActivity : AppCompatActivity() {
             .setMessage(message)
             .setPositiveButton("OK", null)
             .show()
+    }
+
+    @Suppress("DEPRECATION")
+    private fun maybeShowChangelogPrompt() {
+        val lastUpdateTime = packageManager.getPackageInfo(packageName, 0).lastUpdateTime
+        val preferences = getSharedPreferences(CHANGELOG_PREFS, MODE_PRIVATE)
+        if (preferences.getLong(KEY_LAST_CHANGELOG_PROMPT_UPDATE, 0L) == lastUpdateTime) {
+            return
+        }
+
+        preferences.edit().putLong(KEY_LAST_CHANGELOG_PROMPT_UPDATE, lastUpdateTime).apply()
+        AlertDialog.Builder(this)
+            .setTitle(getString(R.string.changelog_prompt_title))
+            .setMessage(getString(R.string.changelog_prompt_message))
+            .setPositiveButton(getString(R.string.changelog_prompt_yes)) { _, _ ->
+                openChangelog()
+            }
+            .setNegativeButton(getString(R.string.changelog_prompt_no), null)
+            .show()
+    }
+
+    private fun openChangelog() {
+        startActivity(
+            Intent(
+                Intent.ACTION_VIEW,
+                Uri.parse("https://github.com/hvdwolf/SpeedAlert/blob/main/Changelog.md")
+            )
+        )
     }
 
     // ---------------------------------------------------------
@@ -953,5 +977,7 @@ class MainActivity : AppCompatActivity() {
         const val STATE_PENDING_UPDATE_VERSION = "pending_update_version"
         const val STATE_AWAITING_INSTALL_SOURCE_PERMISSION = "awaiting_install_source_permission"
         const val MAX_UPDATE_APK_SIZE = 100L * 1024 * 1024
+        const val CHANGELOG_PREFS = "changelog_prompt"
+        const val KEY_LAST_CHANGELOG_PROMPT_UPDATE = "last_prompted_update_time"
     }
 }

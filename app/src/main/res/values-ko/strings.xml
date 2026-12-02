@@ -226,6 +226,10 @@
     <string name="update_downloading">업데이트 다운로드 중…</string>
     <string name="update_download_failed">업데이트를 다운로드하거나 설치를 시작하지 못했습니다. 연결을 확인하고 다시 시도하세요.</string>
     <string name="update_install_permission_denied">Android 설정에서 SpeedAlert이 이 출처의 앱을 설치하도록 허용한 후 다시 시도하세요.</string>
+    <string name="changelog_prompt_title">변경 내역을 표시할까요?</string>
+    <string name="changelog_prompt_message">이 버전의 변경 내역을 확인하시겠습니까?</string>
+    <string name="changelog_prompt_yes">예</string>
+    <string name="changelog_prompt_no">아니요</string>
 
     <string name="use_country_fallback">maxspeed 태그가 없을 때 국가 기본 속도를 사용</string>
 
