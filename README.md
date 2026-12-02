@@ -63,7 +63,7 @@ Buttons that might need an explanation *(and note: everything below the horizont
 
 
 ## Installation
-Just download the apk from [Github](https://github.com/hvdwolf/SpeedAlert/releases/latest) and then side-load the application from your file manager.<br>(Note: When Google asks you to scan the app, then do so. My app is signed and should be absolutely secure and OK, but we live in dangerous times).<br>
+Just download the apk from [Github](https://github.com/hvdwolf/SpeedAlert/releases/latest) and then side-load the application from your file manager.<br>When updating from inside SpeedAlert, Android may first ask you to allow SpeedAlert to install apps from this source in system settings. Android will then show its normal installation confirmation; the update is not installed silently. Google Play Protect may also scan the APK separately.<br>(Note: When Google asks you to scan the app, then do so. My app is signed and should be absolutely secure and OK, but we live in dangerous times).<br>
 
 ## Releases
 The releases are done via [my github](https://github.com/hvdwolf/SpeedAlert/releases/latest).<br>

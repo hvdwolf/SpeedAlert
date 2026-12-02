@@ -214,9 +214,12 @@
     <string name="minimize_on_start">アプリを最小化</string>
 
     <string name="update_available_title">新しいバージョンがあります</string>
-    <string name="update_available_message">新しいバージョン（%1$s）が利用可能です。\n\nダウンロードページを開きますか？</string>
-    <string name="update_available_open">開く</string>
+    <string name="update_available_message">新しいバージョン（%1$s）が利用可能です。\n\nダウンロードしてインストールしますか？Androidから、この提供元のアプリをSpeedAlertがインストールする許可を設定で求められる場合があります。その後、インストールの確認が必要です。</string>
+    <string name="update_available_open">ダウンロードしてインストール</string>
     <string name="update_available_cancel">キャンセル</string>
+    <string name="update_downloading">アップデートをダウンロード中…</string>
+    <string name="update_download_failed">アップデートをダウンロードできないか、インストールを開始できませんでした。接続を確認して、もう一度お試しください。</string>
+    <string name="update_install_permission_denied">Androidの設定で、この提供元からのアプリインストールをSpeedAlertに許可してから、もう一度お試しください。</string>
 
     <string name="use_country_fallback">maxspeedタグがない場合、国の標準速度を使用する</string>
 

@@ -220,9 +220,12 @@
     <string name="minimize_on_start">앱 최소화</string>
 
     <string name="update_available_title">새 버전 사용 가능</string>
-    <string name="update_available_message">새로운 버전(%1$s)이 있습니다.\n\n다운로드 페이지를 여시겠습니까?</string>
-    <string name="update_available_open">열기</string>
+    <string name="update_available_message">새 버전(%1$s)을 사용할 수 있습니다.\n\n다운로드하고 설치하시겠습니까? Android에서 SpeedAlert이 이 출처의 앱을 설치하도록 설정에서 허용하고 설치를 확인하라는 메시지가 표시될 수 있습니다.</string>
+    <string name="update_available_open">다운로드 및 설치</string>
     <string name="update_available_cancel">취소</string>
+    <string name="update_downloading">업데이트 다운로드 중…</string>
+    <string name="update_download_failed">업데이트를 다운로드하거나 설치를 시작하지 못했습니다. 연결을 확인하고 다시 시도하세요.</string>
+    <string name="update_install_permission_denied">Android 설정에서 SpeedAlert이 이 출처의 앱을 설치하도록 허용한 후 다시 시도하세요.</string>
 
     <string name="use_country_fallback">maxspeed 태그가 없을 때 국가 기본 속도를 사용</string>
 

@@ -220,9 +220,12 @@
     <string name="minimize_on_start">啟動時最小化應用程式</string>
 
     <string name="update_available_title">有新版本可用</string>
-    <string name="update_available_message">有可用的新版本 (%1$s)。\n\n是否開啟下載頁面？</string>
-    <string name="update_available_open">開啟</string>
+    <string name="update_available_message">有可用的新版本 (%1$s)。\n\n是否要下載並安裝？Android 可能會要求您在系統設定中允許 SpeedAlert 安裝來自此來源的應用程式，然後確認安裝。</string>
+    <string name="update_available_open">下載並安裝</string>
     <string name="update_available_cancel">取消</string>
+    <string name="update_downloading">正在下載更新…</string>
+    <string name="update_download_failed">無法下載更新或啟動安裝。請檢查網路連線後再試。</string>
+    <string name="update_install_permission_denied">請在 Android 設定中允許 SpeedAlert 安裝來自此來源的應用程式，然後再試。</string>
 
     <string name="use_country_fallback">當沒有 maxspeed 標籤時使用國家預設速限</string>
 

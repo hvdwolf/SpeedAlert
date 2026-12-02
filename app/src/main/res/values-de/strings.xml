@@ -212,9 +212,12 @@
     <string name="minimize_on_start">App minimieren</string>
 
     <string name="update_available_title">Neue Version verfügbar</string>
-    <string name="update_available_message">Eine neuere Version (%1$s) ist verfügbar.\n\nDownload-Seite öffnen?</string>
-    <string name="update_available_open">Öffnen</string>
+    <string name="update_available_message">Eine neuere Version (%1$s) ist verfügbar.\n\nJetzt herunterladen und installieren? Android kann Sie bitten, SpeedAlert in den Einstellungen die Installation von Apps aus dieser Quelle zu erlauben. Anschließend müssen Sie die Installation bestätigen.</string>
+    <string name="update_available_open">Herunterladen und installieren</string>
     <string name="update_available_cancel">Abbrechen</string>
+    <string name="update_downloading">Update wird heruntergeladen…</string>
+    <string name="update_download_failed">Das Update konnte nicht heruntergeladen oder installiert werden. Prüfen Sie Ihre Verbindung und versuchen Sie es erneut.</string>
+    <string name="update_install_permission_denied">Erlauben Sie SpeedAlert in den Android-Einstellungen, Apps aus dieser Quelle zu installieren, und versuchen Sie es erneut.</string>
 
     <string name="use_country_fallback">Länderspezifische Standardgeschwindigkeiten verwenden, wenn kein maxspeed‑Tag vorhanden ist</string>
 

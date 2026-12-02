@@ -20,13 +20,18 @@ import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
 import androidx.appcompat.widget.PopupMenu
 import androidx.core.content.ContextCompat
+import androidx.core.content.FileProvider
 import androidx.lifecycle.lifecycleScope
 import java.io.File
+import java.io.FileOutputStream
+import java.io.IOException
 import java.net.URL
 import java.net.HttpURLConnection
 import org.json.JSONObject
 import android.util.Log
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import kotlin.math.roundToInt
 
 
@@ -52,6 +57,8 @@ class MainActivity : AppCompatActivity() {
 
     private lateinit var settings: SettingsManager
     private var defaultTextColor: Int = 0
+    private var pendingUpdateVersion: String? = null
+    private var awaitingInstallSourcePermission = false
 
     private val LOCATION_REQUEST = 1001
     private val BACKGROUND_LOCATION_REQUEST = 1002
@@ -62,6 +69,10 @@ class MainActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_main)
+
+        pendingUpdateVersion = savedInstanceState?.getString(STATE_PENDING_UPDATE_VERSION)
+        awaitingInstallSourcePermission =
+            savedInstanceState?.getBoolean(STATE_AWAITING_INSTALL_SOURCE_PERMISSION) ?: false
 
         settings = SettingsManager(this)
 
@@ -287,6 +298,31 @@ class MainActivity : AppCompatActivity() {
         }
 
         restoreGpsRecordingStatus()
+        if (awaitingInstallSourcePermission) {
+            awaitingInstallSourcePermission = false
+            val version = pendingUpdateVersion
+            pendingUpdateVersion = null
+            if (version != null && packageManager.canRequestPackageInstalls()) {
+                downloadAndInstallUpdate(version)
+            } else {
+                Toast.makeText(
+                    this,
+                    getString(R.string.update_install_permission_denied),
+                    Toast.LENGTH_LONG
+                ).show()
+            }
+        }
+
+        cleanupCompletedUpdateInstall()
+    }
+
+    override fun onSaveInstanceState(outState: Bundle) {
+        outState.putString(STATE_PENDING_UPDATE_VERSION, pendingUpdateVersion)
+        outState.putBoolean(
+            STATE_AWAITING_INSTALL_SOURCE_PERMISSION,
+            awaitingInstallSourcePermission
+        )
+        super.onSaveInstanceState(outState)
     }
 
     override fun onDestroy() {
@@ -679,14 +715,218 @@ class MainActivity : AppCompatActivity() {
             .setTitle(getString(R.string.update_available_title))
             .setMessage(getString(R.string.update_available_message, latest))
             .setPositiveButton(getString(R.string.update_available_open)) { _, _ ->
-                val intent = Intent(
-                    Intent.ACTION_VIEW,
-                    Uri.parse("https://github.com/hvdwolf/SpeedAlert/releases/latest")
-                )
-                startActivity(intent)
+                beginAppUpdate(latest)
             }
             .setNegativeButton(getString(R.string.update_available_cancel), null)
             .show()
+    }
+
+    private fun beginAppUpdate(version: String) {
+        if (packageManager.canRequestPackageInstalls()) {
+            downloadAndInstallUpdate(version)
+            return
+        }
+
+        pendingUpdateVersion = version
+        awaitingInstallSourcePermission = true
+        try {
+            startActivity(
+                Intent(
+                    Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES,
+                    Uri.parse("package:$packageName")
+                )
+            )
+        } catch (e: Exception) {
+            awaitingInstallSourcePermission = false
+            pendingUpdateVersion = null
+            Log.e("AppUpdate", "Could not open install-source settings", e)
+            Toast.makeText(
+                this,
+                getString(R.string.update_install_permission_denied),
+                Toast.LENGTH_LONG
+            ).show()
+        }
+    }
+
+    private fun downloadAndInstallUpdate(version: String) {
+        val progressDialog = AlertDialog.Builder(this)
+            .setTitle(getString(R.string.update_downloading))
+            .setView(ProgressBar(this).apply { isIndeterminate = true })
+            .setCancelable(false)
+            .show()
+
+        lifecycleScope.launch {
+            var apk: File? = null
+            try {
+                apk = withContext(Dispatchers.IO) { downloadUpdateApk(version) }
+                progressDialog.dismiss()
+                openAppInstaller(apk)
+            } catch (e: kotlinx.coroutines.CancellationException) {
+                progressDialog.dismiss()
+                apk?.delete()
+                throw e
+            } catch (e: Exception) {
+                progressDialog.dismiss()
+                apk?.delete()
+                Log.e("AppUpdate", "Could not download or open app update", e)
+                Toast.makeText(
+                    this@MainActivity,
+                    getString(R.string.update_download_failed),
+                    Toast.LENGTH_LONG
+                ).show()
+            }
+        }
+    }
+
+    private fun downloadUpdateApk(expectedVersion: String): File {
+        val metadataConnection = URL(
+            "https://api.github.com/repos/hvdwolf/SpeedAlert/releases/latest"
+        ).openConnection() as HttpURLConnection
+        metadataConnection.connectTimeout = 10_000
+        metadataConnection.readTimeout = 10_000
+        metadataConnection.setRequestProperty("User-Agent", "SpeedAlert")
+
+        val release = try {
+            val json = metadataConnection.inputStream.bufferedReader().use { it.readText() }
+            JSONObject(json)
+        } finally {
+            metadataConnection.disconnect()
+        }
+
+        val releaseVersion = release.optString("tag_name")
+            .trim()
+            .removePrefix("v")
+            .removePrefix("V")
+        if (releaseVersion != expectedVersion) {
+            throw IOException("The latest release changed while preparing the update")
+        }
+
+        val assets = release.optJSONArray("assets")
+            ?: throw IOException("The latest release has no assets")
+        var apkAsset: JSONObject? = null
+        for (index in 0 until assets.length()) {
+            val asset = assets.getJSONObject(index)
+            if (asset.optString("name") == "xyz.hvdw.speedalert.apk") {
+                apkAsset = asset
+                break
+            }
+        }
+        val asset = apkAsset ?: throw IOException("The latest release APK was not found")
+        val downloadUrl = URL(asset.getString("browser_download_url"))
+        if (downloadUrl.protocol != "https" || downloadUrl.host != "github.com") {
+            throw IOException("The release APK URL is not trusted")
+        }
+
+        val expectedSize = asset.optLong("size", -1)
+        if (expectedSize <= 0 || expectedSize > MAX_UPDATE_APK_SIZE) {
+            throw IOException("The release APK has an invalid size")
+        }
+
+        val updateDirectory = File(cacheDir, "updates")
+        if (!updateDirectory.isDirectory && !updateDirectory.mkdirs()) {
+            throw IOException("Could not create update cache")
+        }
+        val temporaryApk = File(updateDirectory, "speedalert-update.apk.tmp")
+        val downloadedApk = File(updateDirectory, "speedalert-update.apk")
+
+        try {
+            val connection = downloadUrl.openConnection() as HttpURLConnection
+            connection.connectTimeout = 15_000
+            connection.readTimeout = 30_000
+            connection.setRequestProperty("User-Agent", "SpeedAlert")
+            try {
+                if (connection.responseCode != HttpURLConnection.HTTP_OK) {
+                    throw IOException("GitHub returned HTTP ${connection.responseCode}")
+                }
+                connection.inputStream.use { input ->
+                    FileOutputStream(temporaryApk).use { output ->
+                        val buffer = ByteArray(DEFAULT_BUFFER_SIZE)
+                        var totalBytes = 0L
+                        while (true) {
+                            val bytesRead = input.read(buffer)
+                            if (bytesRead < 0) break
+                            totalBytes += bytesRead
+                            if (totalBytes > expectedSize) {
+                                throw IOException("The downloaded APK is larger than expected")
+                            }
+                            output.write(buffer, 0, bytesRead)
+                        }
+                        if (totalBytes != expectedSize) {
+                            throw IOException("The downloaded APK size does not match the release")
+                        }
+                    }
+                }
+            } finally {
+                connection.disconnect()
+            }
+
+            val packageInfo = packageManager.getPackageArchiveInfo(temporaryApk.absolutePath, 0)
+                ?: throw IOException("The downloaded file is not a valid APK")
+            @Suppress("DEPRECATION")
+            val apkVersionCode = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
+                packageInfo.longVersionCode
+            } else {
+                packageInfo.versionCode.toLong()
+            }
+            if (packageInfo.packageName != packageName ||
+                packageInfo.versionName?.removePrefix("v")?.removePrefix("V") != expectedVersion ||
+                apkVersionCode < BuildConfig.VERSION_CODE.toLong()
+            ) {
+                throw IOException("The downloaded APK is not a newer SpeedAlert version")
+            }
+
+            if (downloadedApk.exists() && !downloadedApk.delete()) {
+                throw IOException("Could not replace the cached update")
+            }
+            if (!temporaryApk.renameTo(downloadedApk)) {
+                throw IOException("Could not prepare the downloaded update")
+            }
+            return downloadedApk
+        } catch (e: Exception) {
+            temporaryApk.delete()
+            downloadedApk.delete()
+            throw e
+        }
+    }
+
+    private fun openAppInstaller(apk: File) {
+        val apkUri = FileProvider.getUriForFile(
+            this,
+            "$packageName.fileprovider",
+            apk
+        )
+        val installIntent = Intent(Intent.ACTION_VIEW).apply {
+            setDataAndType(apkUri, "application/vnd.android.package-archive")
+            addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
+        }
+        if (installIntent.resolveActivity(packageManager) == null) {
+            throw IOException("No package installer is available")
+        }
+
+        getSharedPreferences(APP_UPDATE_PREFS, MODE_PRIVATE)
+            .edit()
+            .putBoolean(KEY_UPDATE_INSTALL_STARTED, true)
+            .apply()
+        try {
+            startActivity(installIntent)
+        } catch (e: Exception) {
+            getSharedPreferences(APP_UPDATE_PREFS, MODE_PRIVATE)
+                .edit()
+                .remove(KEY_UPDATE_INSTALL_STARTED)
+                .apply()
+            throw e
+        }
+    }
+
+    private fun cleanupCompletedUpdateInstall() {
+        val preferences = getSharedPreferences(APP_UPDATE_PREFS, MODE_PRIVATE)
+        if (!preferences.getBoolean(KEY_UPDATE_INSTALL_STARTED, false)) return
+
+        val downloadedApk = File(cacheDir, "updates/speedalert-update.apk")
+        if (downloadedApk.exists() && !downloadedApk.delete()) {
+            Log.w("AppUpdate", "Could not remove the downloaded update APK")
+        }
+        preferences.edit().remove(KEY_UPDATE_INSTALL_STARTED).apply()
     }
 
 
@@ -705,5 +945,13 @@ class MainActivity : AppCompatActivity() {
 
     private fun openGpxFiles() {
         startActivity(Intent(this, GpxFilesActivity::class.java))
+    }
+
+    private companion object {
+        const val APP_UPDATE_PREFS = "app_update"
+        const val KEY_UPDATE_INSTALL_STARTED = "install_started"
+        const val STATE_PENDING_UPDATE_VERSION = "pending_update_version"
+        const val STATE_AWAITING_INSTALL_SOURCE_PERMISSION = "awaiting_install_source_permission"
+        const val MAX_UPDATE_APK_SIZE = 100L * 1024 * 1024
     }
 }
