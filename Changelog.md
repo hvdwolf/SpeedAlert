@@ -1,4 +1,4 @@
-## Changelog 2.8.0 (xy-12-2026)
+## Changelog 2.8.0 (03-12-2026)
 
 - SpeedAlert is as of version 2.8 "self installing". When finding a new version (>2.8) SpeedAlert will ask you to download it. When updating from inside SpeedAlert, Android may first ask you to allow SpeedAlert to install apps from this source in system settings. Android will then show its normal installation confirmation; the update is not installed silently. Google Play Protect may also scan the APK separately.
 - On the first launch after installation/update, SpeedAlert asks whether you want to view the changelog.
