@@ -60,6 +60,12 @@
                 android:layout_height="wrap_content"
                 android:text="@string/use_sign_overlay" />
 
+            <Switch
+                android:id="@+id/switchVerticalSignOverlay"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/use_vertical_sign_overlay" />
+
             <LinearLayout
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"

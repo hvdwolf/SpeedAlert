@@ -228,6 +228,7 @@
     <string name="use_country_fallback">maxspeedタグがない場合、国の標準速度を使用する</string>
 
     <string name="use_sign_overlay">道路標識スタイルで速度を表示する</string>
+    <string name="use_vertical_sign_overlay">道路標識スタイルの表示を縦に配置する</string>
     <string name="use_text_overlay">テキスト形式で速度を表示する</string>
 
 
