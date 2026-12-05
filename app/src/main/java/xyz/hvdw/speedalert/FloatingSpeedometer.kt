@@ -93,6 +93,9 @@ class FloatingSpeedometer(
                 imgCameraWarning = v?.findViewById(R.id.imgCameraWarning)
             }
         }
+        if (settings.useSignOverlay()) {
+            applySignOverlayOrientation()
+        }
         // Hide or show mute icon based on settings
         if (settings.showSpeakerMuteButton()) {
             imgMuteState?.visibility = View.VISIBLE
@@ -284,6 +287,8 @@ class FloatingSpeedometer(
         lastLimit = limit
         lastOverspeed = overspeed
 
+        applySignOverlayOrientation()
+
         // Recalculate text size whenever the speed changes.
         applyTextGraphicsScaling()
 
@@ -433,6 +438,34 @@ class FloatingSpeedometer(
     private fun applyOverlayBackgroundAlpha() {
         val alpha = prefs.getInt("overlay_alpha", 200) // 0–255
         root?.background?.alpha = alpha
+    }
+
+    private fun applySignOverlayOrientation() {
+        val vertical = settings.useVerticalSignOverlay()
+        root?.orientation = if (vertical) LinearLayout.VERTICAL else LinearLayout.HORIZONTAL
+        root?.gravity = if (vertical) Gravity.CENTER else Gravity.CENTER_VERTICAL
+
+        val density = context.resources.displayMetrics.density
+        imgMuteState?.let { image ->
+            val layoutParams = image.layoutParams as LinearLayout.LayoutParams
+            layoutParams.marginStart = if (vertical) 0 else (6 * density).toInt()
+            layoutParams.topMargin = if (vertical) (6 * density).toInt() else 0
+            layoutParams.gravity = if (vertical) Gravity.CENTER_HORIZONTAL else Gravity.CENTER_VERTICAL
+            image.layoutParams = layoutParams
+        }
+
+        txtSpeedSign?.let { text ->
+            val layoutParams = text.layoutParams as LinearLayout.LayoutParams
+            layoutParams.marginStart = 0
+            layoutParams.topMargin = if (vertical) (12 * density).toInt() else 0
+            text.layoutParams = layoutParams
+            text.setPaddingRelative(
+                if (vertical) 0 else (12 * density).toInt(),
+                text.paddingTop,
+                text.paddingEnd,
+                text.paddingBottom
+            )
+        }
     }
 
 

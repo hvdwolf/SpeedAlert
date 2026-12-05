@@ -32,6 +32,7 @@ class SettingsActivity : AppCompatActivity() {
     // Overlay
     private lateinit var swShowOverlay: Switch
     private lateinit var switchSign: Switch
+    private lateinit var switchVerticalSign: Switch
     private lateinit var spinnerCurrentSpeedLabel: TextView
     private lateinit var spinnerCurrentSpeed: Spinner
     private lateinit var swShowUnits: Switch
@@ -166,6 +167,7 @@ class SettingsActivity : AppCompatActivity() {
         // ---------------------------------------------------------
         swShowOverlay = findViewById(R.id.swShowOverlay)
         switchSign = findViewById(R.id.switchSignOverlay)
+        switchVerticalSign = findViewById(R.id.switchVerticalSignOverlay)
         //switchHideCurrentSpeed = findViewById(R.id.switchHideCurrentSpeed)
         spinnerCurrentSpeedLabel = findViewById(R.id.spinnerCurrentSpeedLabel)
         spinnerCurrentSpeed = findViewById(R.id.spinnerCurrentSpeed)
@@ -221,8 +223,14 @@ class SettingsActivity : AppCompatActivity() {
         }
 
         switchSign.isChecked = settings.useSignOverlay()
+        switchVerticalSign.isChecked = settings.useVerticalSignOverlay()
+        switchVerticalSign.isEnabled = switchSign.isChecked
         switchSign.setOnCheckedChangeListener { _, checked ->
             settings.setUseSignOverlay(checked)
+            switchVerticalSign.isEnabled = checked
+        }
+        switchVerticalSign.setOnCheckedChangeListener { _, checked ->
+            settings.setUseVerticalSignOverlay(checked)
         }
 
         val currentSpeedLabels = arrayOf(
