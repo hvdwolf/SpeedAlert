@@ -257,6 +257,9 @@
     <string name="header_overspeed">Avertizare depășire viteză</string>
     <string name="header_audio">Audio</string>
     <string name="header_fetching">Preluare limită de viteză</string>
+    <string name="header_tomtom_api_key">Cheie API TomTom</string>
+    <string name="tomtom_api_key_info">Poți solicita o cheie API TomTom gratuită pentru limite de viteză și camere de viteză. Este cea mai completă opțiune. Obține cheia de pe developer.tomtom.com și alege „my first api key”.</string>
+    <string name="tomtom_api_key_hint">Introdu cheia API personală TomTom</string>
     <string name="header_fetchingDB">Descărcați bazele de date cu limite de viteză</string>
     <string name="header_advanced">Avansat</string>
     <string name="header_gps">Înregistrator GPS</string>

@@ -12,7 +12,7 @@ android {
         minSdk = 27
         targetSdk = 33
         versionCode = 25
-        versionName = "2.8.1"
+        versionName = "2.8.2"
 
         // Only include the ABIs you want in the final APK
         ndk {

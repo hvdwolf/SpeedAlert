@@ -552,7 +552,60 @@
         </LinearLayout>
 
         <!-- ===================================================== -->
-        <!-- FETCHING  DATABASE                                             -->
+        <!-- TOMTOM API KEY                                         -->
+        <!-- ===================================================== -->
+        <LinearLayout
+            android:id="@+id/headerTomTom"
+            android:textColor="@color/settingsHeaderText"
+            android:layout_marginTop="8dp"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:padding="12dp"
+            android:gravity="center_vertical"
+            android:background="@color/settingsHeaderBackground">
+
+            <TextView
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="@string/header_tomtom_api_key"
+                android:textSize="20sp" />
+
+            <ImageView
+                android:id="@+id/arrowTomTom"
+                android:layout_width="24dp"
+                android:layout_height="24dp"
+                android:tint="@color/settingsHeaderText"
+                android:src="@drawable/ic_arrow_right" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/sectionTomTom"
+            android:orientation="vertical"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:padding="8dp"
+            android:visibility="gone">
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/tomtom_api_key_info"
+                android:textSize="14sp"
+                android:paddingBottom="8dp" />
+
+            <EditText
+                android:id="@+id/editTomTomApiKey"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="@string/tomtom_api_key_hint"
+                android:inputType="text"
+                android:singleLine="true"
+                android:importantForAutofill="no" />
+        </LinearLayout>
+
+        <!-- ===================================================== -->
+        <!-- FETCHING DATABASE                                     -->
         <!-- ===================================================== -->
         <LinearLayout
             android:id="@+id/headerFetchingDB"

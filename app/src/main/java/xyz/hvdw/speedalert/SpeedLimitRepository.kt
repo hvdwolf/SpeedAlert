@@ -22,6 +22,7 @@ class SpeedLimitRepository(private val context: Context) {
 
     private val web = WebViewFetcher(context)
     private val settings = SettingsManager(context)
+    private val tomTom = TomTomDataSource(settings, ::log)
 
     private val mphCountries = setOf("GB", "LR", "MM", "US")
 
@@ -39,6 +40,16 @@ class SpeedLimitRepository(private val context: Context) {
 
 
     private var lastOverpassCall = 0L
+
+    fun getTomTomSpeedLimit(lat: Double, lon: Double): Int? =
+        tomTom.getSpeedLimit(lat, lon)
+
+    fun getTomTomNearbyCameras(
+        lat: Double,
+        lon: Double,
+        radiusMeters: Int
+    ): List<CameraHit>? =
+        tomTom.getNearbyCameras(lat, lon, radiusMeters)
 
     private fun canCallOverpass(): Boolean {
         val now = System.currentTimeMillis()

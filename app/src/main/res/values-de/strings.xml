@@ -246,6 +246,9 @@
     <string name="header_overspeed">Geschwindigkeitswarnung</string>
     <string name="header_audio">Audio</string>
     <string name="header_fetching">Geschwindigkeitslimit-Abruf</string>
+    <string name="header_tomtom_api_key">TomTom-API-Schlüssel</string>
+    <string name="tomtom_api_key_info">Sie können einen kostenlosen TomTom-API-Schlüssel für Geschwindigkeitsbegrenzungen und Blitzer anfordern. Dies ist die umfassendste Option. Sie erhalten den Schlüssel über developer.tomtom.com und wählen dort „my first api key“.</string>
+    <string name="tomtom_api_key_hint">Geben Sie Ihren persönlichen TomTom-API-Schlüssel ein</string>
     <string name="header_fetchingDB">Geschwindigkeitsdatenbanken herunterladen</string>
     <string name="header_advanced">Erweitert</string>
     <string name="header_gps">GPS-Logger</string>

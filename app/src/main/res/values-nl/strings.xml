@@ -257,6 +257,9 @@
     <string name="header_overspeed">Snelheidswaarschuwing</string>
     <string name="header_audio">Audio</string>
     <string name="header_fetching">Snelheidslimiet ophalen</string>
+    <string name="header_tomtom_api_key">TomTom API-sleutel</string>
+    <string name="tomtom_api_key_info">Je kunt een gratis TomTom API-sleutel aanvragen voor snelheidslimieten en flitspalen. Dit is de meest complete optie. Vraag de sleutel aan via developer.tomtom.com en kies “my first api key”.</string>
+    <string name="tomtom_api_key_hint">Voer je persoonlijke TomTom API-sleutel in</string>
     <string name="header_fetchingDB">Snelheidslimietdatabases downloaden</string>
     <string name="header_advanced">Geavanceerd</string>
     <string name="header_gps">GPS-recorder</string>

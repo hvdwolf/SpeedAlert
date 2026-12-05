@@ -257,6 +257,9 @@
     <string name="header_overspeed">Ostrzeżenie o przekroczeniu prędkości</string>
     <string name="header_audio">Audio</string>
     <string name="header_fetching">Pobieranie ograniczeń prędkości</string>
+    <string name="header_tomtom_api_key">Klucz API TomTom</string>
+    <string name="tomtom_api_key_info">Możesz poprosić o bezpłatny klucz API TomTom do ograniczeń prędkości i fotoradarów. To najbardziej kompletna opcja. Uzyskaj klucz na developer.tomtom.com i wybierz „my first api key”.</string>
+    <string name="tomtom_api_key_hint">Wpisz swój osobisty klucz API TomTom</string>
     <string name="header_fetchingDB">Pobierz bazy danych ograniczeń prędkości</string>
     <string name="header_advanced">Zaawansowane</string>
     <string name="header_gps">Rejestrator GPS</string>

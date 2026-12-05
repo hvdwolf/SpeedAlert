@@ -257,6 +257,9 @@
     <string name="header_overspeed">Предупреждение о превышении скорости</string>
     <string name="header_audio">Аудио</string>
     <string name="header_fetching">Получение ограничения скорости</string>
+    <string name="header_tomtom_api_key">Ключ API TomTom</string>
+    <string name="tomtom_api_key_info">Вы можете запросить бесплатный ключ API TomTom для ограничений скорости и камер контроля скорости. Это самый полный вариант. Получите ключ на developer.tomtom.com и выберите «my first api key».</string>
+    <string name="tomtom_api_key_hint">Введите личный ключ API TomTom</string>
     <string name="header_fetchingDB">Скачать базы данных ограничений скорости</string>
     <string name="header_advanced">Дополнительно</string>
     <string name="header_gps">GPS-регистратор</string>

@@ -248,6 +248,9 @@
     <string name="header_overspeed">速度超過警告</string>
     <string name="header_audio">オーディオ</string>
     <string name="header_fetching">制限速度の取得</string>
+    <string name="header_tomtom_api_key">TomTom API キー</string>
+    <string name="tomtom_api_key_info">速度制限とスピードカメラ用の無料 TomTom API キーを申請できます。最も充実したオプションです。developer.tomtom.com でキーを取得し、「my first api key」を選択してください。</string>
+    <string name="tomtom_api_key_hint">個人用 TomTom API キーを入力</string>
     <string name="header_fetchingDB">制限速度データベースをダウンロード</string>
     <string name="header_advanced">詳細設定</string>
     <string name="header_gps">GPSロガー</string>

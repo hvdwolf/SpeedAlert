@@ -321,6 +321,13 @@ class SettingsManager(context: Context) {
         return prefs.getString("camera_db_name", null)
     }
 
+    fun getTomTomApiKey(): String? =
+        prefs.getString("tomtom_api_key", null)?.takeIf { it.isNotBlank() }
+
+    fun setTomTomApiKey(value: String) {
+        prefs.edit().putString("tomtom_api_key", value.trim().ifEmpty { null }).apply()
+    }
+
 
 
     // ---------------------------------------------------------

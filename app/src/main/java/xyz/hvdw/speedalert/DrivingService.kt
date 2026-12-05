@@ -93,6 +93,12 @@ class DrivingService : Service() {
     // For speed camera
     private var cameraManager: CameraManager? = null
     private var lastCameraBeepTime = 0L
+    private var tomTomCameraLookupJob: Job? = null
+    @Volatile private var tomTomCameras: List<CameraHit>? = null
+    @Volatile private var tomTomCameraResultLocation: Location? = null
+    @Volatile private var tomTomCameraResultTime = 0L
+    private var lastTomTomCameraLookupLocation: Location? = null
+    private var lastTomTomCameraLookupTime = 0L
     private lateinit var ttsManager: TTSManager
 
     // GPS recording
@@ -428,9 +434,28 @@ class DrivingService : Service() {
                 log("Using stored country: ${country ?: "none"}")
 
                 // ---------------------------------------------------------
-                // 1. LOCAL DB LOOKUP
+                // 1. TOMTOM LOOKUP (when configured)
                 // ---------------------------------------------------------
-                if (country != null) {
+                if (settings.getTomTomApiKey() != null) {
+                    val tomTomSpeed = repo.getTomTomSpeedLimit(lat, lon)
+                    if (!isActive) return@launch
+
+                    if (tomTomSpeed != null && tomTomSpeed > 0) {
+                        candidate = SpeedLimitResult(
+                            speedKmh = -1,
+                            roadLimitWithoutUnit = tomTomSpeed,
+                            source = "tomtom"
+                        )
+                        log("TomTom hit: $candidate")
+                    } else {
+                        log("TomTom returned no speed limit; trying local database")
+                    }
+                }
+
+                // ---------------------------------------------------------
+                // 2. LOCAL DB LOOKUP
+                // ---------------------------------------------------------
+                if (candidate == null && country != null) {
                     localDb.updateCountry(country)
                     val localSpeed = localDb.lookupSpeed(lat, lon)
 
@@ -449,7 +474,7 @@ class DrivingService : Service() {
                 }
 
                 // ---------------------------------------------------------
-                // 2. OVERPASS (only if DB did NOT give a value)
+                // 3. EXISTING NETWORK FALLBACK (only if earlier sources missed)
                 // ---------------------------------------------------------
                 if (candidate == null) {
                     log("Calling repo for $lat,$lon (radius=$radius)")
@@ -467,7 +492,7 @@ class DrivingService : Service() {
                 }
 
                 // ---------------------------------------------------------
-                // 3. FALLBACK (only if still nothing AND enabled)
+                // 4. COUNTRY FALLBACK (only if still nothing AND enabled)
                 // ---------------------------------------------------------
                 if (candidate == null && settings.useCountryFallback()) {
                     val fbCountry = settings.getCountryCode() ?: country
@@ -834,14 +859,32 @@ class DrivingService : Service() {
 
     private fun checkCameras() {
         val loc = lastLocation ?: return
-        val camMgr = cameraManager ?: return
+        val hasTomTomKey = settings.getTomTomApiKey() != null
+        if (hasTomTomKey) {
+            updateTomTomCameraCache(loc)
+        }
 
         val heading = loc.bearing
         val lat = loc.latitude
         val lon = loc.longitude
 
-        val cams = camMgr.findNearbyCameras(lat, lon, heading, 300.0)
-        //val cams = camMgr.findNearbyCameras(lat, lon, null, 300.0)
+        val tomTomResultIsCurrent = hasTomTomKey &&
+            tomTomCameras != null &&
+            System.currentTimeMillis() - tomTomCameraResultTime < 20_000 &&
+            (tomTomCameraResultLocation?.distanceTo(loc) ?: Float.MAX_VALUE) < 150f
+
+        val cams = if (tomTomResultIsCurrent) {
+            tomTomCameras.orEmpty()
+                .map { camera ->
+                    val distance = FloatArray(1)
+                    Location.distanceBetween(lat, lon, camera.lat, camera.lon, distance)
+                    camera.copy(distanceMeters = distance[0].toDouble())
+                }
+                .filter { it.distanceMeters <= 300.0 }
+                .sortedBy { it.distanceMeters }
+        } else {
+            cameraManager?.findNearbyCameras(lat, lon, heading, 300.0).orEmpty()
+        }
         if (cams.isEmpty()) {
             resetCameraWarning()
             return
@@ -934,6 +977,29 @@ class DrivingService : Service() {
             //speedometer?.updateCameraStage(0)
         }
 
+    }
+
+    private fun updateTomTomCameraCache(location: Location) {
+        val now = System.currentTimeMillis()
+        val moved = lastTomTomCameraLookupLocation?.distanceTo(location) ?: Float.MAX_VALUE
+        if (now - lastTomTomCameraLookupTime < 8_000 && moved < 100f) return
+
+        lastTomTomCameraLookupTime = now
+        lastTomTomCameraLookupLocation = Location(location)
+
+        tomTomCameraLookupJob?.cancel()
+        tomTomCameraLookupJob = scope.launch(Dispatchers.IO) {
+            val cameras = repo.getTomTomNearbyCameras(
+                location.latitude,
+                location.longitude,
+                300
+            )
+            if (isActive && cameras != null) {
+                tomTomCameras = cameras
+                tomTomCameraResultLocation = Location(location)
+                tomTomCameraResultTime = System.currentTimeMillis()
+            }
+        }
     }
 
 

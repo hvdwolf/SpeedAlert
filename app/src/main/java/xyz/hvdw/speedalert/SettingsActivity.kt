@@ -21,6 +21,7 @@ import android.provider.OpenableColumns
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
+import androidx.core.widget.doAfterTextChanged
 import org.apache.commons.compress.archivers.sevenz.SevenZFile
 import java.io.File
 
@@ -145,6 +146,12 @@ class SettingsActivity : AppCompatActivity() {
         )
 
         setupExpandableSection(
+            header = findViewById(R.id.headerTomTom),
+            section = findViewById(R.id.sectionTomTom),
+            arrow = findViewById(R.id.arrowTomTom)
+        )
+
+        setupExpandableSection(
             header = findViewById(R.id.headerFetchingDB),
             section = findViewById(R.id.sectionFetchingDB),
             arrow = findViewById(R.id.arrowFetchingDB)
@@ -208,6 +215,12 @@ class SettingsActivity : AppCompatActivity() {
 
         findViewById<TextView>(R.id.tvDownloadInstallDb).setOnClickListener {
             startActivity(Intent(this, DatabaseBrowserActivity::class.java))
+        }
+
+        val tomTomApiKey = findViewById<EditText>(R.id.editTomTomApiKey)
+        tomTomApiKey.setText(settings.getTomTomApiKey().orEmpty())
+        tomTomApiKey.doAfterTextChanged { editable ->
+            settings.setTomTomApiKey(editable?.toString().orEmpty())
         }
 
         swBroadcast = findViewById(R.id.swBroadcast)

@@ -254,6 +254,9 @@
     <string name="header_overspeed">超速警告</string>
     <string name="header_audio">音訊</string>
     <string name="header_fetching">速限資料擷取</string>
+    <string name="header_tomtom_api_key">TomTom API 金鑰</string>
+    <string name="tomtom_api_key_info">您可以申請免費的 TomTom API 金鑰，用於取得速限和測速照相機資訊。這是最完整的選項。請前往 developer.tomtom.com 取得金鑰，並選擇「my first api key」。</string>
+    <string name="tomtom_api_key_hint">輸入您的個人 TomTom API 金鑰</string>
     <string name="header_fetchingDB">下載速限資料庫</string>
     <string name="header_advanced">進階設定</string>
     <string name="header_gps">GPS 記錄器</string>

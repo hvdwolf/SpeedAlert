@@ -257,6 +257,9 @@
     <string name="header_overspeed">Alerta de exceso de velocidad</string>
     <string name="header_audio">Audio</string>
     <string name="header_fetching">Obtención del límite de velocidad</string>
+    <string name="header_tomtom_api_key">Clave API de TomTom</string>
+    <string name="tomtom_api_key_info">Puedes solicitar una clave API gratuita de TomTom para límites de velocidad y cámaras. Es la opción más completa. Obtén la clave en developer.tomtom.com y selecciona «my first api key».</string>
+    <string name="tomtom_api_key_hint">Introduce tu clave API personal de TomTom</string>
     <string name="header_fetchingDB">Descargar bases de datos de límites de velocidad</string>
     <string name="header_advanced">Avanzado</string>
     <string name="header_gps">Registrador GPS</string>
