@@ -14,13 +14,19 @@ class TomTomDataSource(
     private val settings: SettingsManager,
     private val onError: (String) -> Unit
 ) {
+    @Volatile
+    private var speedLimitEndpointUnavailable = false
 
     fun getSpeedLimit(lat: Double, lon: Double): Int? {
+        if (speedLimitEndpointUnavailable) return null
+
         val key = settings.getTomTomApiKey() ?: return null
         val url = URL(
             "https://api.tomtom.com/speedLimits/3?point=$lat,$lon&key=${encode(key)}"
         )
-        val response = request(url, "speed limit") as? JSONObject ?: return null
+        val response = request(url, "speed limit") {
+            speedLimitEndpointUnavailable = true
+        } as? JSONObject ?: return null
         return response.optInt("speedLimit", -1)
             .takeIf { it > 0 }
             ?: response.optInt("value", -1).takeIf { it > 0 }
@@ -63,7 +69,11 @@ class TomTomDataSource(
         }.sortedBy { it.distanceMeters }
     }
 
-    private fun request(url: URL, description: String): Any? {
+    private fun request(
+        url: URL,
+        description: String,
+        onNotFound: (() -> Unit)? = null
+    ): Any? {
         var connection: HttpURLConnection? = null
         return try {
             connection = (url.openConnection() as HttpURLConnection).apply {
@@ -76,7 +86,14 @@ class TomTomDataSource(
 
             val responseCode = connection.responseCode
             if (responseCode != HttpURLConnection.HTTP_OK) {
-                onError("TomTom $description request failed: HTTP $responseCode")
+                val errorBody = connection.errorStream?.bufferedReader()?.use { reader ->
+                    val buffer = CharArray(512)
+                    val length = reader.read(buffer)
+                    if (length > 0) String(buffer, 0, length) else ""
+                }.orEmpty().replace(Regex("\\s+"), " ").trim()
+                val detail = errorBody.takeIf { it.isNotBlank() }?.let { ": $it" }.orEmpty()
+                onError("TomTom $description request failed: HTTP $responseCode$detail")
+                if (responseCode == HttpURLConnection.HTTP_NOT_FOUND) onNotFound?.invoke()
                 return null
             }
 
