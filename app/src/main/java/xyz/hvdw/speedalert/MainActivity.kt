@@ -9,6 +9,8 @@ import android.graphics.Color
 import android.net.Uri
 import android.os.Build
 import android.os.Bundle
+import android.os.Handler
+import android.os.Looper
 import android.os.PowerManager
 import android.provider.Settings
 import android.widget.Button
@@ -59,12 +61,24 @@ class MainActivity : AppCompatActivity() {
     private var defaultTextColor: Int = 0
     private var pendingUpdateVersion: String? = null
     private var awaitingInstallSourcePermission = false
+    private var autoStartServiceStarted = false
 
     private val LOCATION_REQUEST = 1001
     private val BACKGROUND_LOCATION_REQUEST = 1002
     private val NOTIFICATION_REQUEST = 2001
 
     private var gpsRecordingReceiverRegistered = false
+
+    private val updateCheckHandler = Handler(Looper.getMainLooper())
+    private val periodicUpdateCheck = object : Runnable {
+        override fun run() {
+            if (isFinishing || isDestroyed) return
+
+            checkForNewVersion()
+            checkForDatabaseUpdates()
+            updateCheckHandler.postDelayed(this, UPDATE_CHECK_INTERVAL_MS)
+        }
+    }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -225,6 +239,8 @@ class MainActivity : AppCompatActivity() {
         // Check for new database versions
         checkForDatabaseUpdates()
 
+        updateCheckHandler.postDelayed(periodicUpdateCheck, UPDATE_CHECK_INTERVAL_MS)
+
         // ---------------------------------------------------------
         // AUTO-START + MINIMIZE
         // ---------------------------------------------------------
@@ -310,6 +326,7 @@ class MainActivity : AppCompatActivity() {
 
         cleanupCompletedUpdateInstall()
         maybeShowChangelogPrompt()
+        maybeAutoStartService()
     }
 
     override fun onSaveInstanceState(outState: Bundle) {
@@ -322,6 +339,7 @@ class MainActivity : AppCompatActivity() {
     }
 
     override fun onDestroy() {
+        updateCheckHandler.removeCallbacks(periodicUpdateCheck)
         super.onDestroy()
         if (gpsRecordingReceiverRegistered) {
             unregisterReceiver(gpsRecordingReceiver)
@@ -334,6 +352,8 @@ class MainActivity : AppCompatActivity() {
     // AUTO-START + MINIMIZE LOGIC
     // ---------------------------------------------------------
     private fun maybeAutoStartService() {
+        if (autoStartServiceStarted) return
+
         val prefs = getSharedPreferences("speedalert_prefs", MODE_PRIVATE)
         val autoStart = prefs.getBoolean("auto_start_service", false)
 
@@ -372,6 +392,7 @@ class MainActivity : AppCompatActivity() {
         } else {
             startService(Intent(this, DrivingService::class.java))
         }
+        autoStartServiceStarted = true
 
         // Minimize if user enabled it
         if (minimize) {
@@ -977,6 +998,7 @@ class MainActivity : AppCompatActivity() {
         const val STATE_PENDING_UPDATE_VERSION = "pending_update_version"
         const val STATE_AWAITING_INSTALL_SOURCE_PERMISSION = "awaiting_install_source_permission"
         const val MAX_UPDATE_APK_SIZE = 100L * 1024 * 1024
+        const val UPDATE_CHECK_INTERVAL_MS = 30 * 60 * 1000L
         const val CHANGELOG_PREFS = "changelog_prompt"
         const val KEY_LAST_CHANGELOG_PROMPT_UPDATE = "last_prompted_update_time"
     }
