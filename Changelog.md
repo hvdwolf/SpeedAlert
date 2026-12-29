@@ -1,4 +1,12 @@
-## Changelog 2.9.0 (08-12-2026)
+## Changelog 2.9.1 (29-12-2026)
+
+- App and database update checks now run at startup and repeat every 30 minutes. Before the app only checked at startup, but when the app starts when Android starts or "wakes up", WiFi (via hotspot) is not always up yet, so the app can't check.
+- Call to navigation channel improved.
+- Fix: "Autostart on startup SpeedAlert" did not work on Android 16+.
+- Fix: Restore setting to "minimize on starting SpeedAlert" (but only when "Start service on startup" is enabled).
+
+
+**Changelog 2.9.0 (08-12-2026)**
 
 - Added a vertical sign overlay. It is identical to the horizontal sign overlay but displays from top to bottom the speed sign, optionally the sound on/off icon and optionally the current speed.
 - Updated Europe, Asia and Australia_Oceania databases to 202612 (only for continents with downloads)

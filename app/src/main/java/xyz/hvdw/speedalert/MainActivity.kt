@@ -361,18 +361,8 @@ class MainActivity : AppCompatActivity() {
 
         if (!autoStart) return
 
-        // Only start if ALL permissions are granted
-        if (!Settings.canDrawOverlays(this)) return
-
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU &&
-            checkSelfPermission(android.Manifest.permission.POST_NOTIFICATIONS)
-            != PackageManager.PERMISSION_GRANTED) return
-
+        // A location foreground service can start from the visible activity with foreground location access.
         if (checkSelfPermission(android.Manifest.permission.ACCESS_FINE_LOCATION)
-            != PackageManager.PERMISSION_GRANTED) return
-
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q &&
-            checkSelfPermission(android.Manifest.permission.ACCESS_BACKGROUND_LOCATION)
             != PackageManager.PERMISSION_GRANTED) return
 
         // request external storage for non head unit devices
