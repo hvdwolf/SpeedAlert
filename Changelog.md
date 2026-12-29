@@ -1,7 +1,15 @@
-## Changelog 2.9.0 (xy-12-2026)
+## Changelog 2.9.1 (29-12-2026)
 
-- Added the option to use a personal TomTom API key. This is an online service. TomTom has a bigger collection of road speeds and speed camera's than OpenStreetMap. Note that "free for personal use" is not the same as the OpenStreetMap **Open Database License (ODbL) 1.0**. The OpenStreetMap license is really an open data license. Note also that using the openStreetMap databases is always offline and uses no data (except when you download a new one).
-- Added also a vertical sign overlay. It is identical to the horizontal sign overlay but displays from top to bottom the speed sign, optionally the sound on/off icon and optionally the current speed.
+- App and database update checks, now run at app startup and are repeated every 30 minutes. Before the app only checked at startup, but when the app starts when Android starts or "wakes up", WiFi (via hotspot) is not always up yet, so the app can't check.
+- Call to navigation channel improved (for notifications).
+- Fix: "Autostart on startup SpeedAlert" did not work on Android 16+.
+- Fix: Restore setting to "minimize on starting SpeedAlert" (but only when "Start service on startup" is enabled).
+
+
+**Changelog 2.9.0 (08-12-2026)**
+
+- Added a vertical sign overlay. It is identical to the horizontal sign overlay but displays from top to bottom the speed sign, optionally the sound on/off icon and optionally the current speed.
+- Updated Europe, Asia and Australia_Oceania databases to 202612 (only for continents with downloads)
 
 **Changelog 2.8.0 (03-12-2026)**
 
