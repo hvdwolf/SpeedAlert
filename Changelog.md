@@ -1,7 +1,7 @@
 ## Changelog 2.9.1 (29-12-2026)
 
-- App and database update checks now run at startup and repeat every 30 minutes. Before the app only checked at startup, but when the app starts when Android starts or "wakes up", WiFi (via hotspot) is not always up yet, so the app can't check.
-- Call to navigation channel improved.
+- App and database update checks, now run at app startup and are repeated every 30 minutes. Before the app only checked at startup, but when the app starts when Android starts or "wakes up", WiFi (via hotspot) is not always up yet, so the app can't check.
+- Call to navigation channel improved (for notifications).
 - Fix: "Autostart on startup SpeedAlert" did not work on Android 16+.
 - Fix: Restore setting to "minimize on starting SpeedAlert" (but only when "Start service on startup" is enabled).
 
