@@ -219,9 +219,6 @@ class DebugActivity : AppCompatActivity() {
         out("speedo_brightness = ${prefs.getInt("speedo_brightness", -1)}")
         out("overlay_text_scale = ${prefs.getFloat("overlay_text_scale", -1f)}")
 
-        out("speed_limit_fetch_interval = ${sm.getSpeedLimitFetchIntervalMs()}")
-        out("min_distance_fetch = ${sm.getMinDistanceForFetch()}")
-
         out("mute_beep = ${sm.isMuted()}")
 
         out("=== SETTINGS DUMP END ===")

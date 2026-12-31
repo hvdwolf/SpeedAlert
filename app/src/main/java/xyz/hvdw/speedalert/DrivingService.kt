@@ -46,6 +46,14 @@ class DrivingService : Service() {
         const val EXTRA_GPS_RECORDING_POINTS = "gps_recording_points"
     }
 
+    private fun isNetworkLookupAllowed(speedKmh: Double): Boolean {
+        val minimumSpeedKmh = if (settings.usesMph()) 25.0 / 0.621371 else 25.0
+        return speedKmh >= minimumSpeedKmh
+    }
+
+    private fun isTomTomSpeedLookupAllowed(speedKmh: Double): Boolean =
+        speedKmh > 20.0
+
     private val scope = CoroutineScope(Dispatchers.Default + Job())
     private val mainHandler = Handler(Looper.getMainLooper())
 
@@ -66,6 +74,8 @@ class DrivingService : Service() {
 
     private var lastLimitFetchTime = 0L
     private var lastLimit = SpeedLimitResult(-1, -1, "none")
+    private var lastTomTomOsmWayId: Long? = null
+    private var lastTomTomSpeedLimit: Int? = null
     private var lastBeepTime = 0L
     private var lastCameraStage = 0 // 0 = none, 1 = 200m, 2 = 150m, 3 = 50m
     private var currentCameraStage = 0
@@ -316,7 +326,11 @@ class DrivingService : Service() {
         lastGpsFixTime = System.currentTimeMillis()
         lastAccuracy = loc.accuracy
 
-        updateCountryCodeIfNeeded(loc.latitude, loc.longitude)
+        updateCountryCodeIfNeeded(
+            loc.latitude,
+            loc.longitude,
+            loc.speed.toDouble() * 3.6
+        )
 
         if (::gpsTrackRecorder.isInitialized && gpsTrackRecorder.isRecording()) {
             try {
@@ -395,28 +409,26 @@ class DrivingService : Service() {
         val now = System.currentTimeMillis()
         val lat = loc.latitude
         val lon = loc.longitude
+        val speedKmh = loc.speed.toDouble() * 3.6
+        val networkLookupsAllowed = isNetworkLookupAllowed(speedKmh)
 
-        // 1. Interval check
-        val interval = settings.getSpeedLimitFetchIntervalMs()
-        if (now - lastLimitFetchTime < interval) return
+        if (limitJob?.isActive == true) return
 
-        // 2. Distance check
-        val minDist = settings.getMinDistanceForFetch()
+        // Keep speed-limit lookups bounded while still checking often enough during normal driving.
+        if (now - lastLimitFetchTime < 3_000L) return
+
         lastFetchLocation?.let { prev ->
             val dist = prev.distanceTo(loc)
-            if (dist < minDist) {
-                log("Skipping fetch: moved only ${dist.roundToInt()}m (< $minDist m)")
+            if (dist <= 25f) {
+                log("Skipping fetch: moved only ${dist.roundToInt()}m (must move more than 25m)")
                 return
             }
         }
 
         // Passed both checks → update timestamps
         lastLimitFetchTime = now
-        lastFetchLocation = loc
+        lastFetchLocation = Location(loc)
         lastFetchSpeed = lastSpeed
-
-        // Cancel previous job (but it may still run a few lines!)
-        limitJob?.cancel()
 
         limitJob = scope.launch(Dispatchers.IO) {
 
@@ -436,10 +448,22 @@ class DrivingService : Service() {
                 // ---------------------------------------------------------
                 // 1. TOMTOM LOOKUP (when configured)
                 // ---------------------------------------------------------
-                if (settings.getTomTomApiKey() != null) {
-                    val tomTomSpeed = repo.getTomTomSpeedLimit(lat, lon)
+                if (isTomTomSpeedLookupAllowed(speedKmh) && settings.getTomTomApiKey() != null) {
+                    val osmWayId = repo.getOsmRoadId(lat, lon, 25)
                     if (!isActive) return@launch
 
+                    if (osmWayId != null && osmWayId != lastTomTomOsmWayId) {
+                        lastTomTomOsmWayId = osmWayId
+                        val heading = loc.takeIf { it.hasBearing() }?.bearing?.toDouble()
+                        lastTomTomSpeedLimit = repo.getTomTomSpeedLimit(lat, lon, heading)
+                        if (!isActive) return@launch
+                        log("TomTom lookup for new OSM way $osmWayId returned: $lastTomTomSpeedLimit")
+                    } else if (osmWayId == null) {
+                        log("Skipping TomTom lookup: OSM road could not be identified")
+                    }
+
+                    val tomTomSpeed = lastTomTomSpeedLimit
+                        ?.takeIf { osmWayId != null && osmWayId == lastTomTomOsmWayId }
                     if (tomTomSpeed != null && tomTomSpeed > 0) {
                         candidate = SpeedLimitResult(
                             speedKmh = -1,
@@ -447,7 +471,7 @@ class DrivingService : Service() {
                             source = "tomtom"
                         )
                         log("TomTom hit: $candidate")
-                    } else {
+                    } else if (osmWayId != null && osmWayId == lastTomTomOsmWayId) {
                         log("TomTom returned no speed limit; trying local database")
                     }
                 }
@@ -476,7 +500,7 @@ class DrivingService : Service() {
                 // ---------------------------------------------------------
                 // 3. EXISTING NETWORK FALLBACK (only if earlier sources missed)
                 // ---------------------------------------------------------
-                if (candidate == null) {
+                if (candidate == null && networkLookupsAllowed) {
                     log("Calling repo for $lat,$lon (radius=$radius)")
                     val fetched = repo.getSpeedLimit(lat, lon, radius)
                     log("Repo returned: $fetched")
@@ -489,6 +513,8 @@ class DrivingService : Service() {
                     } else {
                         log("Repo returned no valid speed limit")
                     }
+                } else if (candidate == null) {
+                    log("Skipping network speed-limit lookups below 25 ${settings.displayUnit()}")
                 }
 
                 // ---------------------------------------------------------
@@ -778,7 +804,9 @@ class DrivingService : Service() {
     // ---------------------------------------------------------
     // COUNTRY DETECTION with caching for better performance
     // ---------------------------------------------------------
-    private fun updateCountryCodeIfNeeded(lat: Double, lon: Double) {
+    private fun updateCountryCodeIfNeeded(lat: Double, lon: Double, speedKmh: Double) {
+        if (!isNetworkLookupAllowed(speedKmh)) return
+
         val now = System.currentTimeMillis()
 
         // Only update every 5 minutes
@@ -860,7 +888,7 @@ class DrivingService : Service() {
     private fun checkCameras() {
         val loc = lastLocation ?: return
         val hasTomTomKey = settings.getTomTomApiKey() != null
-        if (hasTomTomKey) {
+        if (hasTomTomKey && isNetworkLookupAllowed(loc.speed.toDouble() * 3.6)) {
             updateTomTomCameraCache(loc)
         }
 

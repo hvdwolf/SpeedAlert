@@ -61,10 +61,6 @@ class SettingsActivity : AppCompatActivity() {
     private lateinit var ttsManager: TTSManager
     private lateinit var swSpeakOnce: Switch
 
-    // Fetching
-    private lateinit var spinnerFetchInterval: Spinner
-    private lateinit var spinnerMinDistance: Spinner
-
     // Advanced
     private lateinit var swBroadcast: Switch
     private lateinit var swAutoStart: Switch
@@ -140,12 +136,6 @@ class SettingsActivity : AppCompatActivity() {
         )
 
         setupExpandableSection(
-            header = findViewById(R.id.headerFetching),
-            section = findViewById(R.id.sectionFetching),
-            arrow = findViewById(R.id.arrowFetching)
-        )
-
-        setupExpandableSection(
             header = findViewById(R.id.headerTomTom),
             section = findViewById(R.id.sectionTomTom),
             arrow = findViewById(R.id.arrowTomTom)
@@ -209,9 +199,6 @@ class SettingsActivity : AppCompatActivity() {
         swSpeakOnce.setOnCheckedChangeListener { _, checked ->
             settings.setSpeakOnce(checked)
         }
-
-        spinnerFetchInterval = findViewById(R.id.spinnerFetchInterval)
-        spinnerMinDistance = findViewById(R.id.spinnerMinDistance)
 
         findViewById<TextView>(R.id.tvDownloadInstallDb).setOnClickListener {
             startActivity(Intent(this, DatabaseBrowserActivity::class.java))
@@ -511,59 +498,6 @@ class SettingsActivity : AppCompatActivity() {
             override fun onNothingSelected(parent: AdapterView<*>) {}
         }
 
-
-        // ---------------------------------------------------------
-        // FETCHING
-        // ---------------------------------------------------------
-        val intervalLabels = arrayOf(
-            getString(R.string.fetch_interval_2s),
-            getString(R.string.fetch_interval_4s),
-            getString(R.string.fetch_interval_8s)
-        )
-        val intervalValues = longArrayOf(2000L, 4000L, 8000L)
-
-        val intervalAdapter = ArrayAdapter(
-            this, android.R.layout.simple_spinner_item, intervalLabels
-        )
-        intervalAdapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item)
-        spinnerFetchInterval.adapter = intervalAdapter
-
-        val savedInterval = settings.getSpeedLimitFetchIntervalMs()
-        val intervalIndex = intervalValues.indexOf(savedInterval).let { if (it == -1) 1 else it }
-        spinnerFetchInterval.setSelection(intervalIndex)
-
-        spinnerFetchInterval.onItemSelectedListener = object : AdapterView.OnItemSelectedListener {
-            override fun onItemSelected(parent: AdapterView<*>, view: View?, pos: Int, id: Long) {
-                settings.setSpeedLimitFetchIntervalMs(intervalValues[pos])
-            }
-            override fun onNothingSelected(parent: AdapterView<*>) {}
-        }
-
-        val distLabels = arrayOf(
-            getString(R.string.min_distance_0m),
-            "10 m",
-            "25 m",
-            "50 m"
-        )
-        val distValues = floatArrayOf(0f, 10f, 25f, 50f)
-
-        val distAdapter = ArrayAdapter(
-            this, android.R.layout.simple_spinner_item, distLabels
-        )
-        distAdapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item)
-        spinnerMinDistance.adapter = distAdapter
-
-        val savedDist = settings.getMinDistanceForFetch()
-        //val distIndex = distValues.indexOf(savedDist).let { if (it == -1) 1 else it }
-        val distIndex = distValues.toList().indexOf(savedDist).let { if (it == -1) 1 else it }
-        spinnerMinDistance.setSelection(distIndex)
-
-        spinnerMinDistance.onItemSelectedListener = object : AdapterView.OnItemSelectedListener {
-            override fun onItemSelected(parent: AdapterView<*>, view: View?, pos: Int, id: Long) {
-                settings.setMinDistanceForFetch(distValues[pos])
-            }
-            override fun onNothingSelected(parent: AdapterView<*>) {}
-        }
 
         // ---------------------------------------------------------
         // ADVANCED

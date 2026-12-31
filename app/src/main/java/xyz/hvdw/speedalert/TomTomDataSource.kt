@@ -14,23 +14,58 @@ class TomTomDataSource(
     private val settings: SettingsManager,
     private val onError: (String) -> Unit
 ) {
-    @Volatile
-    private var speedLimitEndpointUnavailable = false
-
-    fun getSpeedLimit(lat: Double, lon: Double): Int? {
-        if (speedLimitEndpointUnavailable) return null
-
+    fun getSpeedLimit(lat: Double, lon: Double, heading: Double? = null): Int? {
         val key = settings.getTomTomApiKey() ?: return null
+        val headingParameter = heading
+            ?.takeIf { it >= 0 }
+            ?.let { "&heading=${it.toInt() % 360}" }
+            .orEmpty()
         val url = URL(
-            "https://api.tomtom.com/speedLimits/3?point=$lat,$lon&key=${encode(key)}"
+            "https://api.tomtom.com/search/2/reverseGeocode/$lat,$lon.json" +
+                "?key=${encode(key)}&returnSpeedLimit=true&radius=25$headingParameter"
         )
-        val response = request(url, "speed limit") {
-            speedLimitEndpointUnavailable = true
-        } as? JSONObject ?: return null
-        return response.optInt("speedLimit", -1)
-            .takeIf { it > 0 }
-            ?: response.optInt("value", -1).takeIf { it > 0 }
+        val response = request(url, "speed limit") as? JSONObject ?: return null
+
+        val addresses = response.optJSONArray("addresses")
+        val address = addresses?.optJSONObject(0)?.optJSONObject("address")
+        parseSpeedLimit(address?.opt("speedLimit"))
+            ?.let { return it }
+
+        positiveSpeedLimit(response.opt("speedLimit"))
+            ?.let { return it }
+        positiveSpeedLimit(response.opt("value"))
+            ?.let { return it }
+
+        addresses ?: return null
+        for (index in 0 until addresses.length()) {
+            val addressResult = addresses.optJSONObject(index) ?: continue
+            positiveSpeedLimit(addressResult.opt("speedLimit"))
+                ?.let { return it }
+            positiveSpeedLimit(addressResult.opt("value"))
+                ?.let { return it }
+
+            val nestedAddress = addressResult.optJSONObject("address") ?: continue
+            positiveSpeedLimit(nestedAddress.opt("speedLimit"))
+                ?.let { return it }
+            positiveSpeedLimit(nestedAddress.opt("value"))
+                ?.let { return it }
+        }
+        return null
     }
+
+    private fun parseSpeedLimit(value: Any?): Int? {
+        val speedLimit = (value as? String)?.trim()?.uppercase() ?: return null
+        val match = Regex("^([0-9]+(?:\\.[0-9]+)?)\\s*(KPH|MPH)$").matchEntire(speedLimit)
+            ?: return null
+        return match.groupValues[1].toDoubleOrNull()
+            ?.takeIf { it > 0 }
+            ?.let { kotlin.math.round(it).toInt() }
+    }
+
+    private fun positiveSpeedLimit(value: Any?): Int? =
+        (value as? Number)?.toInt()
+            ?.takeIf { it > 0 }
+            ?: (value as? String)?.toIntOrNull()?.takeIf { it > 0 }
 
     fun getNearbyCameras(lat: Double, lon: Double, radiusMeters: Int): List<CameraHit>? {
         val key = settings.getTomTomApiKey() ?: return null

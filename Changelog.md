@@ -1,4 +1,11 @@
-## Changelog 2.9.1 (29-12-2026)
+## Changelog 2.10 (x-01-2027)
+
+- Implement TomTom API lookups of speed limits and speed camera's. Lookup priority: tomtom API lookup (if key available) -> local Database (if installed), Overpass API lookup. Other fallback network speed-limit lookups remain gated below 25 in the selected display unit.
+- Speed-limit fetching now uses a fixed 3-second interval and requires more than 25 meters of movement. TomTom reverse-geocoding is requested only above 20 km/h and only when the OSM way (OSM ID) changes.
+- Removed Setting of speed limit request interval and speed limit request data.
+- Tomtom speed camera lookups are every 8 seconds or when moved more than 100 meters, and when driving over 25 kmh or 25 mph.
+
+**Changelog 2.9.1 (29-12-2026)**
 
 - App and database update checks, now run at app startup and are repeated every 30 minutes. Before the app only checked at startup, but when the app starts when Android starts or "wakes up", WiFi (via hotspot) is not always up yet, so the app can't check.
 - Call to navigation channel improved (for notifications).
