@@ -35,6 +35,9 @@
                 android:id="@+id/menu_doc_local_databases"
                 android:title="@string/menu_doc_local_databases" />
             <item
+                android:id="@+id/menu_doc_settings_explained"
+                android:title="@string/menu_doc_settings_explained" />
+            <item
                 android:id="@+id/menu_doc_used_licenses"
                 android:title="@string/menu_doc_used_licenses" />
             <item

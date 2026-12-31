@@ -340,6 +340,7 @@
     <string name="menu_doc_countries_iso">Speed database countries</string>
     <string name="menu_doc_country_statistics">Country statistics</string>
     <string name="menu_doc_local_databases">Using local databases</string>
+    <string name="menu_doc_settings_explained">Settings explained</string>
     <string name="menu_doc_used_licenses">Used licenses</string>
     <string name="menu_doc_tomtom_key">Use a TomTom API key</string>
     <string name="menu_about">About</string>

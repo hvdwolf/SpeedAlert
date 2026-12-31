@@ -204,6 +204,10 @@ class MainActivity : AppCompatActivity() {
                             openDocument("LocalDatabases.md")
                             true
                         }
+                        R.id.menu_doc_settings_explained -> {
+                            openDocument("Settings_Explained.md")
+                            true
+                        }
                         R.id.menu_doc_used_licenses -> {
                             openDocument("Used_Licenses.md")
                             true
