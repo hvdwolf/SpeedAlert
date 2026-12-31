@@ -337,6 +337,7 @@
     <string name="menu_debug">Schermata di debug</string>
     <string name="menu_check_updates">Cerca aggiornamenti</string>
     <string name="menu_display_changelog">Modifiche</string>
+    <string name="menu_documents">Documenti</string>
     <string name="menu_database_working_explained">Funzionamento database</string>
     <string name="menu_edit_osm_speed_limits">Modifica limiti OSM</string>
     <string name="menu_about">Informazioni</string>

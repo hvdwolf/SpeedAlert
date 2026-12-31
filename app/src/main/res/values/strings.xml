@@ -333,8 +333,15 @@
     <string name="menu_debug">Debug screen</string>
     <string name="menu_check_updates">Check on updates</string>
     <string name="menu_display_changelog">Changelog</string>
+    <string name="menu_documents">Documents</string>
     <string name="menu_database_working_explained">Database explained</string>
     <string name="menu_edit_osm_speed_limits">Edit OSM speed limits</string>
+    <string name="menu_doc_autostart">Autostart SpeedAlert</string>
+    <string name="menu_doc_countries_iso">Speed database countries</string>
+    <string name="menu_doc_country_statistics">Country statistics</string>
+    <string name="menu_doc_local_databases">Using local databases</string>
+    <string name="menu_doc_used_licenses">Used licenses</string>
+    <string name="menu_doc_tomtom_key">Use a TomTom API key</string>
     <string name="menu_about">About</string>
 
     <string name="log_trimmed_auto">Log file was %1$d MB and has been cleared automatically</string>

@@ -337,6 +337,7 @@
     <string name="menu_debug">Debugscherm</string>
     <string name="menu_check_updates">Controleren op updates</string>
     <string name="menu_display_changelog">Wijzigingen log</string>
+    <string name="menu_documents">Documenten</string>
     <string name="menu_database_working_explained">Werking database uitgelegd</string>
     <string name="menu_edit_osm_speed_limits">OSM-limieten aanpassen</string>
     <string name="menu_about">Info</string>

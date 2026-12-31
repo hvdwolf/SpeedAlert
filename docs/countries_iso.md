@@ -1,18 +1,15 @@
 # Databases for speed limit data and for speed camera data
 
-Version:  March 2026
+Version:  December 2026
 
 Below you will find the countries and their 2-character ISO code.
-Europe is split up in its regions as Europe would otherwise be to big in one 7z.
-Below in the assets you will find the grouped compressed sqlite databases.
-* Road speed limits : \<region or continent\>_speedlimit.7z
- * Speed cameras: \<continent\>_camera.7z
+Europe is split up in its regions for convenience as Europe would otherwise be one very long list/table. This is not the case for the downloads.
 
 **For info on how to use them, and what the benefits are,  read** [Local Databases](https://github.com/hvdwolf/SpeedAlert/blob/main/LocalDatabases.md).
 
 ### Western Europe
 
-| Country                              | ISO  |
+| Country                              | ISO-2 |
 |--------------------------------------|------|
 | austria                              | AT   |
 | belgium                              | BE   |
@@ -26,7 +23,7 @@ Below in the assets you will find the grouped compressed sqlite databases.
 
 ### Northern Europe
 
-| Country                              | ISO  |
+| Country                              | ISO-2 |
 |--------------------------------------|------|
 | denmark                              | DK   |
 | estonia                              | EE   |
@@ -43,7 +40,7 @@ Below in the assets you will find the grouped compressed sqlite databases.
 
 ### Southern Europe
 
-| Country                              | ISO  |
+| Country                              | ISO-2 |
 |--------------------------------------|------|
 | andorra                              | AD   |
 | cyprus                               | CY   |
@@ -58,7 +55,7 @@ Below in the assets you will find the grouped compressed sqlite databases.
 
 ### Balkans / Southeast and Eastern Europe
 
-| Country                              | ISO  |
+| Country                              | ISO-2 |
 |--------------------------------------|------|
 | albania                              | AL   |
 | belarus                              | BY   |
@@ -84,7 +81,7 @@ Below in the assets you will find the grouped compressed sqlite databases.
 
 ### Asia
 
-| Country                              | ISO  |
+| Country                              | ISO-2 |
 |--------------------------------------|------|
 | afghanistan                          | AF   |
 | armenia                              | AM   |
@@ -120,10 +117,35 @@ Below in the assets you will find the grouped compressed sqlite databases.
 | vietnam                              | VN   |
 | yemen                                | YE   |
 
+### Australia and Oceania
+| Country        | ISO-2 |
+|-----------------------|-------|
+| American-Oceania      | —     |
+| Australia             | AU    |
+| Cook-Islands          | CK    |
+| Fiji                  | FJ    |
+| Ile-de-Clipperton     | —     |
+| Kiribati              | KI    |
+| Marshall-Islands      | MH    |
+| Micronesia            | FM    |
+| Nauru                 | NR    |
+| New-Caledonia         | NC    |
+| New-Zealand           | NZ    |
+| Niue                  | NU    |
+| Palau                 | PW    |
+| Papua-New-Guinea      | PG    |
+| Pitcairn-Islands      | PN    |
+| French-Polynesia      | PF    |
+| Samoa                 | WS    |
+| Solomon-Islands       | SB    |
+| Tokelau               | TK    |
+| Tonga                 | TO    |
+| Tuvalu                | TV    |
+| Vanuatu               | VU    |
 
 ### North America
 
-| Country                              | ISO  |
+| Country                              | ISO-2 |
 |--------------------------------------|------|
 | canada                               | CA   |
 | greenland                            | GL   |
@@ -133,7 +155,7 @@ Below in the assets you will find the grouped compressed sqlite databases.
 
 ### Central America
 
-| Country                              | ISO  |
+| Country                              | ISO-2 |
 |--------------------------------------|------|
 | bahamas                              | BS   |
 | belize                               | BZ   |
@@ -149,7 +171,7 @@ Below in the assets you will find the grouped compressed sqlite databases.
 
 ### South America
 
-| Country                              | ISO  |
+| Country                              | ISO-2 |
 |--------------------------------------|------|
 | argentina                            | AR   |
 | bolivia                              | BO   |
@@ -167,7 +189,7 @@ Below in the assets you will find the grouped compressed sqlite databases.
 
 ### Africa
 
-| Country                              | ISO  |
+| Country                              | ISO-2 |
 |--------------------------------------|------|
 | algeria                              | DZ   |
 | angola                               | AO   |

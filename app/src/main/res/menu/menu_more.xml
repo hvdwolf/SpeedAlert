@@ -13,11 +13,35 @@
         android:id="@+id/menu_display_changelog"
         android:title="@string/menu_display_changelog" />
     <item
-        android:id="@+id/menu_database_working_explained"
-        android:title="@string/menu_database_working_explained" />
-    <item
-        android:id="@+id/menu_edit_osm_speed_limits"
-        android:title="@string/menu_edit_osm_speed_limits" />
+        android:id="@+id/menu_documents"
+        android:title="@string/menu_documents">
+        <menu>
+            <item
+                android:id="@+id/menu_edit_osm_speed_limits"
+                android:title="@string/menu_edit_osm_speed_limits" />
+            <item
+                android:id="@+id/menu_doc_autostart"
+                android:title="@string/menu_doc_autostart" />
+            <item
+                android:id="@+id/menu_database_working_explained"
+                android:title="@string/menu_database_working_explained" />
+            <item
+                android:id="@+id/menu_doc_countries_iso"
+                android:title="@string/menu_doc_countries_iso" />
+            <item
+                android:id="@+id/menu_doc_country_statistics"
+                android:title="@string/menu_doc_country_statistics" />
+            <item
+                android:id="@+id/menu_doc_local_databases"
+                android:title="@string/menu_doc_local_databases" />
+            <item
+                android:id="@+id/menu_doc_used_licenses"
+                android:title="@string/menu_doc_used_licenses" />
+            <item
+                android:id="@+id/menu_doc_tomtom_key"
+                android:title="@string/menu_doc_tomtom_key" />
+        </menu>
+    </item>
     <item
         android:id="@+id/menu_about"
         android:title="@string/menu_about" />

@@ -328,6 +328,7 @@
     <string name="menu_debug">Екран налагодження</string>
     <string name="menu_check_updates">Перевірити оновлення</string>
     <string name="menu_display_changelog">Зміни</string>
+    <string name="menu_documents">Документи</string>
     <string name="menu_database_working_explained">Робота бази даних</string>
     <string name="menu_edit_osm_speed_limits">Редагувати ліміти OSM</string>
     <string name="menu_about">Про застосунок</string>

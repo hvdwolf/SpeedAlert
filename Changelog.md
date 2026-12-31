@@ -2,8 +2,10 @@
 
 - Implement TomTom API lookups of speed limits and speed camera's. Lookup priority: tomtom API lookup (if key available) -> local Database (if installed), Overpass API lookup. Other fallback network speed-limit lookups remain gated below 25 in the selected display unit.
 - Speed-limit fetching now uses a fixed 3-second interval and requires more than 25 meters of movement. TomTom reverse-geocoding is requested only above 20 km/h and only when the OSM way (OSM ID) changes.
+- All speed camera lookups, Tomtom, local DB or else) are every 8 seconds or when moved more than 100 meters, and when driving over 25 kmh or 25 mph.
 - Removed Setting of speed limit request interval and speed limit request data.
-- Tomtom speed camera lookups are every 8 seconds or when moved more than 100 meters, and when driving over 25 kmh or 25 mph.
+- Move all documentation for this app in the top-right "More" menu into its own sub-menu "Documents".
+
 
 **Changelog 2.9.1 (29-12-2026)**
 

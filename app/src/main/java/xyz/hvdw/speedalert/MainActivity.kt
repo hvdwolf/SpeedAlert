@@ -181,21 +181,35 @@ class MainActivity : AppCompatActivity() {
                             true
                         }
                         R.id.menu_database_working_explained -> {
-                            startActivity(
-                                Intent(
-                                    Intent.ACTION_VIEW,
-                                    Uri.parse("https://github.com/hvdwolf/SpeedAlert/blob/main/docs/BoundingBoxes_vs_Polylines.md")
-                                )
-                            )
+                            openDocument("BoundingBoxes_vs_Polylines.md")
                             true
                         }
                         R.id.menu_edit_osm_speed_limits -> {
-                            startActivity(
-                                Intent(
-                                    Intent.ACTION_VIEW,
-                                    Uri.parse("https://github.com/hvdwolf/SpeedAlert/blob/main/docs/Add_or_Modify_road_speedlimits_in_OpenStreetMap.md")
-                                )
-                            )
+                            openDocument("Add_or_Modify_road_speedlimits_in_OpenStreetMap.md")
+                            true
+                        }
+                        R.id.menu_doc_autostart -> {
+                            openDocument("autostart_speedalert.md")
+                            true
+                        }
+                        R.id.menu_doc_countries_iso -> {
+                            openDocument("countries_iso.md")
+                            true
+                        }
+                        R.id.menu_doc_country_statistics -> {
+                            openDocument("Country_Statistics.md")
+                            true
+                        }
+                        R.id.menu_doc_local_databases -> {
+                            openDocument("LocalDatabases.md")
+                            true
+                        }
+                        R.id.menu_doc_used_licenses -> {
+                            openDocument("Used_Licenses.md")
+                            true
+                        }
+                        R.id.menu_doc_tomtom_key -> {
+                            openDocument("Use_tomtom_key.md")
                             true
                         }
                         R.id.menu_about -> {
@@ -439,6 +453,15 @@ class MainActivity : AppCompatActivity() {
             Intent(
                 Intent.ACTION_VIEW,
                 Uri.parse("https://github.com/hvdwolf/SpeedAlert/blob/main/Changelog.md")
+            )
+        )
+    }
+
+    private fun openDocument(filename: String) {
+        startActivity(
+            Intent(
+                Intent.ACTION_VIEW,
+                Uri.parse("https://github.com/hvdwolf/SpeedAlert/blob/main/docs/$filename")
             )
         )
     }

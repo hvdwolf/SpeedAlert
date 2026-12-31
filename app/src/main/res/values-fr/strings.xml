@@ -338,6 +338,7 @@
     <string name="menu_debug">Écran de débogage</string>
     <string name="menu_check_updates">Rechercher des mises à jour</string>
     <string name="menu_display_changelog">Modifications</string>
+    <string name="menu_documents">Documents</string>
     <string name="menu_database_working_explained">Base de données : fonctionnement</string>
     <string name="menu_edit_osm_speed_limits">Modifier limites OSM</string>
     <string name="menu_about">À propos</string>
