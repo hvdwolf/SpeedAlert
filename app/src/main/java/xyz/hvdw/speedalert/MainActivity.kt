@@ -13,6 +13,7 @@ import android.os.Handler
 import android.os.Looper
 import android.os.PowerManager
 import android.provider.Settings
+import android.view.Menu
 import android.widget.Button
 import android.widget.ImageButton
 import android.widget.ProgressBar
@@ -156,8 +157,13 @@ class MainActivity : AppCompatActivity() {
         btnMore.setOnClickListener { anchor ->
             PopupMenu(this, anchor).apply {
                 menuInflater.inflate(R.menu.menu_more, menu)
+                val documentMenuItems = populateDocumentMenu(menu)
                 setOnMenuItemClickListener { item ->
-                    when (item.itemId) {
+                    val document = documentMenuItems[item.itemId]
+                    if (document != null) {
+                        openDocument(document)
+                        true
+                    } else when (item.itemId) {
                         R.id.menu_settings -> {
                             startActivity(Intent(this@MainActivity, SettingsActivity::class.java))
                             true
@@ -178,42 +184,6 @@ class MainActivity : AppCompatActivity() {
                         }
                         R.id.menu_display_changelog -> {
                             openChangelog()
-                            true
-                        }
-                        R.id.menu_database_working_explained -> {
-                            openDocument("BoundingBoxes_vs_Polylines.md")
-                            true
-                        }
-                        R.id.menu_edit_osm_speed_limits -> {
-                            openDocument("Add_or_Modify_road_speedlimits_in_OpenStreetMap.md")
-                            true
-                        }
-                        R.id.menu_doc_autostart -> {
-                            openDocument("autostart_speedalert.md")
-                            true
-                        }
-                        R.id.menu_doc_countries_iso -> {
-                            openDocument("countries_iso.md")
-                            true
-                        }
-                        R.id.menu_doc_country_statistics -> {
-                            openDocument("Country_Statistics.md")
-                            true
-                        }
-                        R.id.menu_doc_local_databases -> {
-                            openDocument("LocalDatabases.md")
-                            true
-                        }
-                        R.id.menu_doc_settings_explained -> {
-                            openDocument("Settings_Explained.md")
-                            true
-                        }
-                        R.id.menu_doc_used_licenses -> {
-                            openDocument("Used_Licenses.md")
-                            true
-                        }
-                        R.id.menu_doc_tomtom_key -> {
-                            openDocument("Use_tomtom_key.md")
                             true
                         }
                         R.id.menu_about -> {
@@ -462,13 +432,53 @@ class MainActivity : AppCompatActivity() {
     }
 
     private fun openDocument(filename: String) {
-        startActivity(
-            Intent(
-                Intent.ACTION_VIEW,
-                Uri.parse("https://github.com/hvdwolf/SpeedAlert/blob/main/docs/$filename")
-            )
-        )
+        startActivity(Intent(this, DocumentActivity::class.java).putExtra(
+            DocumentActivity.EXTRA_DOCUMENT, filename
+        ))
     }
+
+    private fun populateDocumentMenu(menu: Menu): Map<Int, String> {
+        val submenu = menu.findItem(R.id.menu_documents).subMenu
+            ?: throw IllegalStateException("Documents menu is missing its submenu")
+        submenu.clear()
+
+        val documentTitles = mapOf(
+            "Add_or_Modify_road_speedlimits_in_OpenStreetMap.md" to R.string.menu_edit_osm_speed_limits,
+            "autostart_speedalert.md" to R.string.menu_doc_autostart,
+            "BoundingBoxes_vs_Polylines.md" to R.string.menu_database_working_explained,
+            "countries_iso.md" to R.string.menu_doc_countries_iso,
+            "Country_Statistics.md" to R.string.menu_doc_country_statistics,
+            "LocalDatabases.md" to R.string.menu_doc_local_databases,
+            "Settings_Explained.md" to R.string.menu_doc_settings_explained,
+            "Used_Licenses.md" to R.string.menu_doc_used_licenses,
+            "Use_tomtom_key.md" to R.string.menu_doc_tomtom_key
+        )
+
+        val filenames = try {
+            assets.list(DocumentActivity.DOCUMENTS_ASSET_DIRECTORY)
+                ?.filter { it.endsWith(".md", ignoreCase = true) }
+                ?.sortedBy { it.lowercase() }
+                ?: throw IOException("Could not list bundled documents")
+        } catch (e: IOException) {
+            Toast.makeText(this, "Unable to load documents: ${e.message}", Toast.LENGTH_LONG).show()
+            return emptyMap()
+        }
+
+        return filenames.mapIndexed { index, filename ->
+            val itemId = DOCUMENT_MENU_ITEM_ID_BASE + index
+            val titleRes = documentTitles[filename]
+            val title = if (titleRes != null) {
+                getString(titleRes)
+            } else {
+                filename.removeSuffix(".md")
+                    .replace('_', ' ')
+                    .replaceFirstChar { it.uppercase() }
+            }
+            submenu.add(Menu.NONE, itemId, index, title)
+            itemId to filename
+        }.toMap()
+    }
+
 
     // ---------------------------------------------------------
     // SPEED RECEIVER
@@ -1010,6 +1020,7 @@ class MainActivity : AppCompatActivity() {
     }
 
     private companion object {
+        private const val DOCUMENT_MENU_ITEM_ID_BASE = 0x01000000
         const val APP_UPDATE_PREFS = "app_update"
         const val KEY_UPDATE_INSTALL_STARTED = "install_started"
         const val STATE_PENDING_UPDATE_VERSION = "pending_update_version"

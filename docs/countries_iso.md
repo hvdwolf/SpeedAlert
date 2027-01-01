@@ -1,11 +1,11 @@
-# Databases for speed limit data and for speed camera data
+# Countries with ISO codes
 
 Version:  December 2026
 
 Below you will find the countries and their 2-character ISO code.
 Europe is split up in its regions for convenience as Europe would otherwise be one very long list/table. This is not the case for the downloads.
 
-**For info on how to use them, and what the benefits are,  read** [Local Databases](https://github.com/hvdwolf/SpeedAlert/blob/main/LocalDatabases.md).
+**For info on how to use them, and what the benefits are,  read** [Local Databases](./LocalDatabases.md).
 
 ### Western Europe
 

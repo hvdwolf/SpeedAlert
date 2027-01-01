@@ -65,6 +65,10 @@
             android:name=".SettingsActivity"
             android:exported="false" />
 
+        <activity
+            android:name=".DocumentActivity"
+            android:exported="false" />
+
         <!-- Internal webview to download the speedlimit aand camera databases -->
         <activity android:name=".DatabaseBrowserActivity"
             android:exported="false" />

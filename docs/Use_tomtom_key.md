@@ -9,11 +9,11 @@ If you do not have an account yetm, you first need to register at TomTom and cre
 - After registration, go into your MyTomTom screen to "keys -> API & SDK keys" and click/tap "Create Key +" to create your "My First API key".
 - Copy (tap it) that key into "Settings -> TomTom API-key" section.
 
-<BR>As this is an evalution key, it has limitations: 
+  As this is an evalution key, it has limitations: 
 - Request rate: Default limits range from 5 to 50 requests per second, depending on the API.
 - Quota exceeded: Requests return HTTP 429 when usage limits are exceeded.
 
-<BR>API free requests per month
+  API free requests per month
 - Reverse Geocoding API: 20,000
 - Search API (legacy): 2,500
 

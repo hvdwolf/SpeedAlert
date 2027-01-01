@@ -3,6 +3,8 @@ plugins {
     id("org.jetbrains.kotlin.android") version "1.9.22"
 }
 
+val generatedDocsAssets = layout.buildDirectory.dir("generated/docs-assets")
+
 android {
     namespace = "xyz.hvdw.speedalert"
     compileSdk = 34
@@ -59,6 +61,17 @@ android {
         viewBinding = true
         buildConfig = true
     }
+
+    sourceSets.getByName("main").assets.srcDir(generatedDocsAssets)
+}
+
+val copyDocsToAssets by tasks.registering(Sync::class) {
+    from(rootProject.layout.projectDirectory.dir("docs"))
+    into(generatedDocsAssets.map { it.dir("docs") })
+}
+
+tasks.named("preBuild").configure {
+    dependsOn(copyDocsToAssets)
 }
 
 kotlin {
@@ -81,4 +94,8 @@ dependencies {
 
     implementation("org.apache.commons:commons-compress:1.27.1")
     implementation("org.tukaani:xz:1.9")
+
+    implementation("io.noties.markwon:core:4.6.2")
+    implementation("io.noties.markwon:ext-tables:4.6.2")
+    implementation("io.noties.markwon:image:4.6.2")
 }

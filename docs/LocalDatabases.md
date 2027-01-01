@@ -18,7 +18,7 @@ If there is/are, it/they wil be used. If not, it will do the overpass query on a
 (The country check itself is done once every 5 minutes as it is an "expensive" (time consuming) call and normally not necessary at all.)
 
 ## Speed limits on roads
-The speed limit database works with "bounding boxes" combined with "Google encoded polylines". These bounding boxes might return multiple speed limits (highway with parallel road, residential/city street with parallel service road, changing speed limit for next part of the road). The polylines make a further selection. For an explanation, read [Bounding boxes and Polylines](https://github.com/hvdwolf/SpeedAlert/blob/main/docs/BoundingBoxes_vs_Polylines.md).
+The speed limit database works with "bounding boxes" combined with "Google encoded polylines". These bounding boxes might return multiple speed limits (highway with parallel road, residential/city street with parallel service road, changing speed limit for next part of the road). The polylines make a further selection. For an explanation, read [Bounding boxes and Polylines](./BoundingBoxes_vs_Polylines.md).
 
 
 ## Speed cameras
@@ -30,7 +30,7 @@ It will play a double-tone (low-high) beep and show a "toast" at the bottom of t
 
 ## How do you use these databases?
 
-The files are named by their 2-character ISO code as that is how Android and Overpass work. You can find your country and its ISO code inside this ["countries_iso.md"](https://github.com/hvdwolf/SpeedAlert/blob/main/docs/countries_iso.md) file.  
+The files are named by their 2-character ISO code as that is how Android and Overpass work. You can find your country and its ISO code inside this ["countries_iso.md"](./countries_iso.md) file.  
 **You can download and install these databases from within the app**. You go to Settings -> "Speed Limit Fetching" (5th section), where you can "Download and install database(s)"
 
 Note that you really need to stop SpeedAlert and restart it to use the database. You can install databases for multiple countries if you need/want that.
