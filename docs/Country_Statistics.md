@@ -1,9 +1,9 @@
 # Country Statistics
 
 ## TomTom versus OpenStreetMap
-This app can use TomTom speed limit lookups and speed camera lookups, or use OpenStreetMap for speed limit and speed camera lookups.
-TomTom lookups require that you have a (free) TomTom "My first API key". Read this [HowTo](https://github.com/hvdwolf/SpeedAlert/blob/main/docs/Use_tomtom_key.md) on how to do that.
-OpenStreetMap has a lower coverage of speed limits and speed camera's but is completely open source. The best is then to download the databases for your country from within the app.
+This app can use TomTom speed limit and speed camera lookups, or use OpenStreetMap for speed limit and speed camera lookups.
+OpenStreetMap has a lower coverage of speed limits and speed camera's but is completely open source. The best is then to download the databases for your country from within the app.<br>
+TomTom lookups require that you have a (free) TomTom "My first API key". Read this [HowTo](https://github.com/hvdwolf/SpeedAlert/blob/main/docs/Use_tomtom_key.md) on how to get such a key.
 
 
 ## When the app doesn't show speed limits.

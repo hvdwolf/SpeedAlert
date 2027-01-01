@@ -5,6 +5,7 @@
 - All speed camera lookups, Tomtom, local DB or else) are every 8 seconds or when moved more than 100 meters, and when driving over 25 kmh or 25 mph.
 - Removed Setting of speed limit request interval and speed limit request data.
 - Move all documentation for this app in the top-right "More" menu into its own sub-menu "Documents".
+- Added a "Settings Explained" document to the website and App links.
 
 
 **Changelog 2.9.1 (29-12-2026)**

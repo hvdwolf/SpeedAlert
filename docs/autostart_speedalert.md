@@ -11,4 +11,4 @@ However, DuDu itself lets you create tasks to "do things". You can start an app 
     * Open the app - Speed Alert
 
 
-![](../images/tasks.jpg)
+![](./tasks.jpg)

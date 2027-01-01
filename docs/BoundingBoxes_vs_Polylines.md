@@ -9,7 +9,7 @@ Almost everything works with "bounding boxes" in OSM. Roads are actually "polyli
 
 Especially with parallel roads, like a main road and service road next to it, this can occur.
 See below image.<br><br>
-![](./images/BoundingBoxes_vs_Polyline.drawio.png)
+![](./BoundingBoxes_vs_Polyline.drawio.png)
 <br>
 The red dot is our GPS position. Due to GPS inaccuracy and inaccuracy in road mapping in OSM (and other systems), it is not always exactly on the road we are driving on. In this case we are "in real life" driving on road B.<br><br>
 Both left and right represent the same situation. On the left you see the **Bounding box only** example. On the right you see the **Google encoded polyline** example.
